@@ -1,0 +1,22 @@
+(1) Lemma 11.2 on the two sides of the ray
+   g = (1, 0, 36, 1): cusp -0.027778, largest difference so far 6.68e-16
+   g = (1, 0, -36, 1): cusp +0.027778, largest difference so far 6.68e-16
+   g = (5, 4, 36, 29): cusp -0.805556, largest difference so far 3.56e-14
+   g = (7, 6, 36, 31): cusp -0.861111, largest difference so far 3.56e-14
+   g = (-1, 0, -36, -1): cusp -0.027778, largest difference so far 3.56e-14
+   g = (1, 0, 72, 1): cusp -0.013889, largest difference so far 3.56e-14
+   g = (-5, -4, -36, -29): cusp -0.805556, largest difference so far 3.56e-14
+(2) the formula for P|g on the ray above the cusp
+   g = (1, 0, 36, 1), eta = 0.03: P|g = 0.1531379379-0.3523879825j, formula = 0.1531379379-0.3523879825j
+   g = (1, 0, 36, 1), eta = 0.07: P|g = 0.0247251890-0.0333403792j, formula = 0.0247251890-0.0333403792j
+   g = (1, 0, 36, 1), eta = 0.2: P|g = 0.0691982726+0.2615971274j, formula = 0.0691982726+0.2615971274j
+   largest difference over 7 matrices and 3 heights: 6.04e-14
+(3) I_g(tau - n) for g = (1, 0, 36, 1), tau = -0.3 + 0.1i
+   n =    1: |I| = 1.272164e-01, |I| sqrt(n) = 0.127216
+   n =    4: |I| = 6.866682e-02, |I| sqrt(n) = 0.137334
+   n =   16: |I| = 3.499910e-02, |I| sqrt(n) = 0.139996
+   n =   64: |I| = 1.758272e-02, |I| sqrt(n) = 0.140662
+   n =  256: |I| = 8.801743e-03, |I| sqrt(n) = 0.140828
+(4) values of P, P|g_1, ..., P|g_4 at five points (five different cusps)
+   determinant = 4.498553e-02+3.708864e-03j, modulus 4.514e-02
+all checks passed
