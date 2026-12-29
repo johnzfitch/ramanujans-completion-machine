@@ -47,6 +47,9 @@
 \newcommand{\hol}{\mathrm{hol}}
 \newcommand{\comp}{\mathrm{comp}}
 \DeclareMathOperator{\erf}{erf}
+% Keep the formal statements fixed when either repository changes.
+\newcommand{\cmlean}[1]{%
+  \href{https://github.com/johnzfitch/lean-proofs/blob/3ad6e170cc763615059d7252c3a69ac92319ab7e/lean/CompletionMachine/#1.lean}{\texttt{#1.lean}}}
 
 % unicode-math sets its symbols at \begin{document}, so these have to follow it
 \AtBeginDocument{%
@@ -129,22 +132,21 @@ wall: Bessel--Voronoi (Lambert walls), Mordell (Appell walls), Eichler
 integrals (half-lattice walls), false-theta / quantum-modular cocycles
 (sign walls), and generalized error functions (indefinite walls).
 
-We work out the rank-one half-lattice face in detail
-(Lemmas \ref{lem:halflattice_eichler}--\ref{lem:radial_regularization}).
-The transformation defect of $P_\chi = \sum_{n \geq 1} \chi(n) q^{n^2}$
-is a period integral of a weight-$3/2$ theta series, with a sign that
-depends on the side of the cusp and with a named branch. The radial
-limits of $P_\chi$ form a quantum modular form. We do not construct a
-completion for this face. The other four faces are quoted from the
-literature. The higher-rank statements rest on the work of Vign\'eras,
+For the half-lattice projector $P_\chi=\sum_{n\geq 1}\chi(n)q^{n^2}$,
+the defect is a period integral of a weight-$3/2$ theta series. We give
+the branch and the sign on each side of the cusp. The radial limits
+form a quantum modular form. On $\Gamma_1(4f^2)$ the defect class is
+nonzero in the smallest coefficient module, yet every tail of one
+sequence of defects spans a dense subspace of $\mathcal O(\HH)$ in
+the compact-open topology.
+The other four faces are quoted from the literature. The higher-rank statements rest on the work of Vign\'eras,
 Zwegers, Alexandrov--Banerjee--Manschot--Pioline and Nazaroglu, and they
 are programme statements. We also show that the ambient shadow tower
 $\Sh_{\amb}^\bullet$ is a contravariant graded functor under linear
 pullbacks of anomaly sectors. The Orlik--Solomon algebra serves only as
 a comparison invariant (Section~\ref{sec:os_comparison}).
 
-Section~\ref{sec:memory} is a separate result on the memory setting,
-related to the programme by analogy only. A Liouville unitary turns the
+In the memory setting (Section~\ref{sec:memory}), a Liouville unitary turns the
 Petersson recency operator $L_k$ into $-\partial_t^2 + (k-1)^2/4$, and
 the identity $V_0(k) + \lambda_0^{\mathrm{Roelcke}}(k) = 1/4$ holds. The
 half-density-normalized kernel
@@ -157,12 +159,13 @@ definite, but under Petersson measure it is \emph{not} a function of
 $L_k$. On a bounded interval the eigenvalues of the truncated operator
 are simple and strictly ordered, by total positivity.
 
-We end with open problems: a deformation $\mathcal{R}_\varepsilon$
-relating the Bessel--Voronoi and Mordell kernels, which share a Gaussian
-factor; a representation-lift problem for $\tau$-dependent triangular
-cocycle matrices; a surjectivity / converse classification toward
-identification of arithmetic L-function families with broken-lattice
-data via the Bessel face; and a criterion for canonical completions.
+At $k=3/2$, differentiating the period below a cusp gives the normalized
+operator on the theta profile above it, up to an explicit factor.
+
+We end with problems on a deformation between the Bessel--Voronoi and
+Mordell kernels, lifting triangular cocycles to representations,
+identifying arithmetic $L$-function families from the Bessel face,
+and choosing canonical completions.
 \end{abstract}
 
 \tableofcontents
@@ -180,8 +183,8 @@ so $x - \lfloor x \rfloor$ has period $1$. So $F$ cannot be
 \emph{completed} with the constants alone, and it can be completed with
 the constants and the staircase.
 
-We ask the same question for functions on the upper half-plane, with
-modular transformations in place of the shifts. Let $\chi$ be the
+On the upper half-plane we ask the same question, replacing shifts by
+modular transformations. Let $\chi$ be the
 character modulo $3$ with $\chi(1) = 1$ and $\chi(2) = -1$, and put
 $q = e^{2\pi i \tau}$. The theta series
 \[
@@ -218,8 +221,11 @@ constructed. The remark at the end of
 Section~\ref{sec:noncollapse} says what is proved, what is quoted and
 what is programme. If you want
 to see one complete argument first, read
-Section~\ref{sec:halflattice_face}. Section~\ref{sec:memory} is a
-separate result on a recency operator, and it can be read alone.
+Section~\ref{sec:halflattice_face}. There the defect obstructs a
+completion in the smallest coefficient module, although a correction
+in it can pass any finite list of pointwise tests of invariance.
+The spectral theory of Section~\ref{sec:memory} can be read on its own.
+Its last subsection returns to the period of the half-lattice projector.
 
 %% =====================================================================
 \section*{Notational conventions}
@@ -329,11 +335,13 @@ throughout the paper.
 The statements of the paper are of three kinds, and each statement
 says which kind it is. \emph{Proved in the text}: the linear algebra
 of Parts~II and~III; the formal cohomological statements of Part~VI;
-the half-lattice face of Section~\ref{sec:halflattice_face}, its
-packaging in Part~VII, and the answer to the representation-lift problem
+the half-lattice face of Section~\ref{sec:halflattice_face}, including
+Propositions~\ref{prop:half_augmentation} and~\ref{prop:half_density}
+and Corollary~\ref{cor:half_jets}, its packaging in Part~VII, and the answer to the representation-lift problem
 for it (Remark~\ref{rem:rep_lift_halflattice}); Proposition~\ref{prop:bisection};
 the K\"unneth rule for the ambient tower (Theorem~\ref{thm:kunneth});
-and the memory results of Section~\ref{sec:memory}. \emph{Quoted
+and the memory results of Section~\ref{sec:memory}, including the period
+identity in Proposition~\ref{prop:period_recency}. \emph{Quoted
 from the literature}: the other four faces
 (Proposition~\ref{prop:five_faces} and
 Sections~\ref{sec:lambert_face}--\ref{sec:indefinite_face}), with
@@ -1490,8 +1498,11 @@ There $-I \in \Gamma$ acts as $-1$, so $D_{-I}(F) = -2F$ lies in every
 coefficient module, and $\mathcal{F}^\Gamma = 0$. For this reason the
 completion problem for the half-lattice face is posed on a subgroup
 that does not contain $-I$, such as $\Gamma_1(4f^2)$, on which
-$J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$. We do not decide
-whether $P_\chi$ lies in the span of its defects over $\Gamma_1(4f^2)$.
+$J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$. On this subgroup,
+Proposition~\ref{prop:half_augmentation} shows that $P_\chi$ lies outside
+the span of its defects. Proposition~\ref{prop:half_density} shows that
+it lies in the closure of that span for uniform convergence on compact
+subsets of $\HH$.
 \end{remark*}
 
 \begin{theorem}{Completion torsor}{completion_torsor}
@@ -2018,8 +2029,9 @@ state the other four faces with citations. We chose the half-lattice case
 because it shows the structure of the framework (a defect,
 its period integral, and its boundary values on $\Q$) without
 the extra machinery of Vign\'eras smoothing. For this face
-we compute the defect and its radial limits. We do not construct a
-completion for it.
+we compute the defect and its radial limits. We then restrict the group
+to $\Gamma_1(4f^2)$ and show why the smallest coefficient module admits
+no completion, despite the approximation property of its elements.
 
 \subsection{Half-lattice / Eichler face}
 \label{sec:halflattice_face}
@@ -2542,6 +2554,179 @@ integral, to its period defect, and to a quantum-modular cocycle:
                            &&\text{(Lemma~\ref{lem:radial_regularization}).}
 \end{align*}
 \end{remark}
+
+\paragraph{The smallest coefficient module.}
+We now restrict the slash to $G=\Gamma_1(N)$. Put $P=P_\chi$ and
+\[
+  V=\Span_\C\{P|\gamma:\gamma\in G\},\qquad
+  \fM=\Span_\C\{D_\gamma(P):\gamma\in G\}.
+\]
+Both spans consist of finite sums. By Definition~\ref{def:Mfg},
+$\fM$ is the smallest coefficient module for $P$. To decide whether it
+contains $P$, we need to know which translates are equal.
+
+\begin{proposition}{Augmentation on $\Gamma_1(N)$}{half_augmentation}
+Let $X=G\cdot\infty$ in $\Q\cup\{\infty\}$, before taking any quotient
+by $G$. For $x=\gamma^{-1}\infty$ set $e_x=P|\gamma$. These functions
+form a basis of $V$. With the trivial action on $\C$, the sequence of
+right $G$-modules
+\[
+  0\longrightarrow \fM\longrightarrow V
+    \xrightarrow{\ \epsilon\ }\C\longrightarrow 0,
+  \qquad \epsilon\Bigl(\sum_x a_x e_x\Bigr)=\sum_x a_x.
+\]
+is exact and does not split. In particular
+\[
+  P\notin\fM,\qquad \mathrm{Def}_{\fM}(P)\ne 0
+       \quad\text{in } H^1(G,\fM).
+\]
+\end{proposition}
+
+\begin{proof}
+If $\gamma^{-1}\infty=(\gamma')^{-1}\infty$, then
+$\gamma'\gamma^{-1}$ fixes $\infty$. Its diagonal entries are both
+$1$ or both $-1$. They are $1$ modulo $N$, and $N>2$, so the matrix
+is an integral translation. It fixes $P$ by Lemma~\ref{lem:eichler_defect}.
+Thus $e_x$ is well defined. The independence argument in
+Remark~\ref{rem:rep_lift_halflattice} uses only the period formula and
+shows that distinct $x$ give linearly independent functions. This
+identifies $V$ with the space $\C^{(X)}$ of finitely supported families.
+
+Since $e_x|h=e_{h^{-1}x}$, the action permutes the basis and preserves
+$\epsilon$. We have $\epsilon(P)=1$ and
+$D_\gamma(P)=e_{\gamma^{-1}\infty}-e_\infty$. Conversely, if
+$\sum_x a_x=0$, then $\sum_x a_x e_x=\sum_x a_x(e_x-e_\infty)$.
+This proves exactness and gives $P\notin\fM$.
+
+The orbit is infinite. The matrices
+$\bigl(\begin{smallmatrix}1&0\\ jN&1\end{smallmatrix}\bigr)$,
+$j\geq 1$, give the points $-1/(jN)$. Transitivity forces the
+coefficients of a fixed vector to be constant, and finite support
+forces that constant to be zero. Thus $V^G=0$. A section would send
+$1$ to a fixed vector of augmentation one. A completion $P+A$ with
+$A\in\fM$ would be such a vector too. Both are impossible, and
+Theorem~\ref{thm:obstruction_class} gives the assertion about $H^1$.
+\end{proof}
+
+\noindent\emph{Lean.}
+In \cmlean{Augmentation}, \texttt{gammaOneCoordinates} uses the distinct
+translates as indices. The general result \texttt{augmentation\_nonsplit}
+applies by \texttt{gammaOne\_independent} and \texttt{gammaOne\_infinite}.
+The two conclusions for $P$ are \texttt{halfProj\_notMem\_gammaOne\_defects}
+and \texttt{halfProj\_gammaOne\_obstruction}.
+
+\paragraph{What changes on taking the closure.}
+Give $\mathcal O(\HH)$ the topology of uniform convergence on compact
+sets. In this topology the kernel of augmentation is dense even in
+$\mathcal O(\HH)$. In fact we need only one sequence of defects.
+
+\begin{proposition}{Density of every tail}{half_density}
+Put
+\[
+  g=\begin{pmatrix}1&0\\-N&1\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+  \fM_m=\Span_\C\{D_{gT^{-n}}(P):n\geq m\}.
+\]
+For each integer $m\geq 0$, the closure of $\fM_m$ is $\mathcal O(\HH)$.
+\end{proposition}
+
+\begin{proof}
+Write $r=1/N$, $F(t)=\Theta_\chi(r+it)$ and
+$\mu_j=\int_0^\infty t^j F(t)\,dt$. At infinity $F(t)=O(e^{-2\pi t})$.
+At zero, \eqref{eq:J_chi} with $\gamma=g$ gives
+$F(t)=O(t^{-3/2}e^{-2\pi/(N^2t)})$, since $\Im(g(r+it))=1/(N^2t)$.
+All the moments converge absolutely.
+
+\emph{Extracting polynomials.}
+Fix a compact set $K\subset\HH$. For all sufficiently large $n$,
+$\Re(\tau-n)<r$ throughout $K$. As $P|T^{-n}=P$ and the slash by
+$T^{-n}$ is translation, $D_{gT^{-n}}(P)(\tau)=D_g(P)(\tau-n)$.
+Here $\Re(1-N(\tau-n))>0$, so \eqref{eq:eichler_defect_pos} gives
+\[
+  B_n(\tau):=\frac{D_{gT^{-n}}(P)(\tau)}{-iC}
+       =\int_0^\infty F(t)(n+r-\tau+it)^{-1/2}\,dt .
+\]
+The argument of the power is in the right half-plane. For every fixed
+integer $J\geq 0$ we have, uniformly on $K$,
+\begin{align*}
+  \sqrt n\, B_n(\tau)&=\sum_{j=0}^J n^{-j}p_j(\tau)+O_K(n^{-J-1}),\\
+  p_j(\tau)&=\binom{-1/2}{j}\int_0^\infty F(t)(r-\tau+it)^j\,dt .
+\end{align*}
+Indeed, put $w=(r-\tau+it)/n$. For $0\leq s\leq 1$ the segment
+$1+sw$ has real part at least $1/2$ once $n$ is large. The derivative
+of order $J+1$ of $z^{-1/2}$ is bounded there. Taylor's formula along
+the segment bounds the remainder by a constant times $|w|^{J+1}$.
+Integration gives the stated error since $(1+t)^{J+1}|F(t)|$ is
+integrable. This estimate also covers $t>n$.
+
+Let $W$ be the closure of $\fM_m$. First $p_0\in W$ by taking the limit
+of $\sqrt n\,B_n$. If $p_0,\ldots,p_{j-1}\in W$, then
+\[
+  n^j\Bigl(\sqrt n\, B_n-\sum_{\ell<j}n^{-\ell}p_\ell\Bigr)
+       \longrightarrow p_j
+\]
+on every compact set. The functions on the left belong to $W$ for
+$n\geq\max(1,m)$, so $p_j\in W$.
+
+\emph{Getting every degree.}
+We need no assumption on the zeroth moment. The first moment is nonzero, since
+\[
+  \mu_1=\frac{2}{(2\pi)^2}
+       \sum_{a\geq 1}\frac{\chi(a)e^{2\pi i a^2 r}}{a^3}.
+\]
+Indeed $\int_0^\infty t e^{-2\pi a^2t}\,dt=(2\pi a^2)^{-2}$, and
+the sum of the integrals of the absolute values converges. In the
+series displayed above the first term has modulus one and the rest
+have total modulus at most $\sum_{a\geq 2}a^{-3}\leq
+\int_1^\infty x^{-3}\,dx=1/2$.
+Let $d$ be the first index with $\mu_d\ne 0$, so $d=0$ or $1$.
+Expanding in powers of $it$ shows that $p_{d+j}$ has degree $j$,
+with leading coefficient
+\[
+  \binom{-1/2}{d+j}\binom{d+j}{d}i^d(-1)^j\mu_d\ne 0 .
+\]
+By induction on the degree, $W$ contains every polynomial.
+
+Finally, every nonempty compact $K\subset\HH$ lies in a disk
+$|\tau-iR|<R$ for some $R>0$. Take $R$ larger than the maximum of
+$|\tau|^2/(2\Im\tau)$ on $K$. This disk lies in $\HH$, so the Taylor
+polynomials at $iR$ of any function in $\mathcal O(\HH)$ converge to
+it uniformly on $K$. This proves the assertion.
+\end{proof}
+
+\noindent\emph{Lean.}
+See \texttt{halfProj\_tail\_density} and \texttt{halfProj\_defect\_density}
+in \cmlean{DefectDensity}. The proof extracts the coefficients by
+successive divided differences and dominated convergence
+(\cmlean{BinomialTail}, \cmlean{RayExpansion}).
+The nonvanishing step is \texttt{theta\_first\_moment} in
+\cmlean{ProfileMoment}.
+
+\Needspace{5\baselineskip}
+\begin{corollary}[Finite interior measurements]
+\label{cor:half_jets}
+Given $H\in\mathcal O(\HH)$ and a finite list of pairs
+$(z_j,k_j)\in\HH\times\Z_{\geq 0}$, for every $m\geq 0$ there is a
+single $A\in\fM_m$ with $A^{(k_j)}(z_j)=H^{(k_j)}(z_j)$ for all $j$.
+\end{corollary}
+
+\begin{proof}
+The map $H\mapsto(H^{(k_j)}(z_j))_j$ is linear and continuous by
+Cauchy's formula on small circles about the $z_j$. Its image on
+$\fM_m$ is a linear subspace of a finite-dimensional space and hence
+closed. Proposition~\ref{prop:half_density} makes it dense in the image
+on $\mathcal O(\HH)$, so the two images agree.
+\end{proof}
+
+\noindent\emph{Lean.} This is \texttt{halfProj\_match\_jets}
+in \cmlean{FiniteJets}.
+
+For example, take finitely many tests $(\gamma,z)\in G\times\HH$
+of invariance. Since $J_\chi(\gamma,z)=\theta(\gamma z)/\theta(z)$ on
+$G$, we have $\theta|\gamma=\theta$. Apply the corollary to
+$H=\theta-P$ at all the points $z$ and $\gamma z$, with order zero.
+Then $P+A$ passes every test, although Proposition~\ref{prop:half_augmentation}
+rules out invariance everywhere. The choice of $A$ depends on the tests.
 
 \subsection{Lambert / Bessel--Voronoi face}
 \label{sec:lambert_face}
@@ -3331,17 +3516,17 @@ completed object.
 \label{sec:memory}
 %% =====================================================================
 
-This section is a separate result, on the temporal-recency / memory
-setting. A past event gets a \emph{recency} $y > 0$. The present is
+In the memory setting a past event gets a \emph{recency} $y > 0$. The present is
 $y = 1$, and the recency decays exponentially with the age of the event,
 so old events lie near $y = 0$. If it halves every $30$ days, events of
 age $0$, $30$ and $60$ days have $y = 1$, $1/2$ and $1/4$. The recency
 axis is hyperbolic: equal steps in time give equal ratios of~$y$.
 
-The statements concern one Sturm--Liouville operator on the half-line
-$y > 0$ and one integral kernel. They are proved directly, and none of
-them uses, or is derived from, Parts I to XIV. The relation to the
-completion programme is one of analogy only.
+We study one Sturm--Liouville operator on the half-line $y>0$ and
+one integral kernel. Their spectral analysis is independent of
+Parts~I to~XIV. In Section~\ref{subsec:period_recency} we apply the
+normalized kernel to the theta series of Section~\ref{sec:halflattice_face}
+and recover a derivative of its period.
 
 \subsection{Setup: recency operator and Petersson measure}
 
@@ -3445,8 +3630,8 @@ $2 - k + (k-3)/2 = (1-k)/2 = -(k-1)/2$:
 \]
 Therefore
 \[
-  (U L_k f)(t) \;=\; e^{(k-1)t/2} L_k f(e^t)
-              \;=\; e^{(k-1)t/2} \cdot \bigl(-e^{-(k-1)t/2}\bigr)
+  (U L_k f)(t) = e^{(k-1)t/2} L_k f(e^t)
+              = e^{(k-1)t/2} \cdot \bigl(-e^{-(k-1)t/2}\bigr)
                     \bigl[g''(t) - \tfrac{(k-1)^2}{4} g(t)\bigr]
               \;=\; -g''(t) + \tfrac{(k-1)^2}{4} g(t),
 \]
@@ -3765,7 +3950,7 @@ about the eigenmodes $\psi_n$ of the truncated operator, and the
 eigenfunctions of $L_k$ form a different basis.
 \end{remark}
 
-\subsection{Variance floor for $k < 2$}
+\subsection{Variance floor for \texorpdfstring{$k < 2$}{k < 2}}
 
 Average many independent noisy measurements with equal weights, and the
 error goes to zero. If the weights decay geometrically with age, the
@@ -4247,6 +4432,79 @@ trace settings of Sections~\ref{sec:Pi_Gamma}--\ref{sec:Sigma}, which
 are not real ordered intervals with scalar positive kernels. There
 only the formal statements of Section~\ref{sec:cocycle} are available.
 \end{remark}
+
+\subsection{The period below a cusp}
+\label{subsec:period_recency}
+
+We return to the integral $I_\gamma$ of \eqref{eq:I_gamma}.
+Its path goes straight up from the cusp. If the argument of the
+period moves straight down from the same cusp, the distance between
+the two points is the sum of their distances from the cusp. This is
+where the sum $y+t$ in Definition~\ref{def:eichler_kernels} occurs.
+
+\begin{proposition}{The normalized kernel at weight $3/2$}{period_recency}
+Use the notation of Section~\ref{sec:halflattice_face}. For
+$\gamma\in\Gamma_0(4f^2)$ with $c\ne 0$, put $r=-d/c$ and
+\[
+  F_r(t)=\Theta_\chi(r+it),\qquad E_r(y)=C\,I_\gamma(r-iy)
+  \qquad (t,y>0).
+\]
+Then $F_r\in L^2((0,\infty),t^{-1/2}\,dt)$ and
+\[
+    -2\sqrt{2y}\,E_r'(y)=(\widetilde T_{3/2}F_r)(y)
+    \qquad (y>0),
+\]
+where the right side is given by the kernel integral.
+\end{proposition}
+
+\begin{proof}
+As $t\to\infty$ the defining series gives $F_r(t)=O(e^{-2\pi t})$.
+At zero, $\Im(\gamma(r+it))=1/(c^2t)$ and \eqref{eq:J_chi} give
+$F_r(t)=O(t^{-3/2}e^{-2\pi/(c^2t)})$. These bounds give the stated
+square integrability and also $\int_0^\infty |F_r(t)|\,dt<\infty$.
+
+The point $r-iy$ is in the slit domain of $I_\gamma$. Only the period
+is evaluated there. Along its path $z=r+it$ we have
+$z-(r-iy)=i(t+y)$ with argument $\pi/2$. Thus the branch contributes
+$e^{-i\pi/4}$, and $C\,i\,e^{-i\pi/4}=1/\sqrt{2}$. It follows that
+\[
+  E_r(y)=\frac{1}{\sqrt{2}}\int_0^\infty
+                  \frac{F_r(t)}{\sqrt{y+t}}\,dt .
+\]
+For $y\geq a>0$ the absolute value of the derivative of the integrand
+is bounded by $|F_r(t)|/(2a^{3/2})$. We may differentiate under the
+integral sign, obtaining
+\begin{align*}
+  -2\sqrt{2y}\,E_r'(y)
+    &=\sqrt y\int_0^\infty\frac{F_r(t)}{(y+t)^{3/2}}\,dt\\
+    &=\int_0^\infty\frac{\sqrt{yt}}{(y+t)^{3/2}}F_r(t)\,t^{-1/2}\,dt .
+\end{align*}
+At $k=3/2$ the last measure is precisely $d\mu_P(t)$.
+\end{proof}
+
+\noindent\emph{Lean.}
+The definitions and differentiation under the integral are in
+\cmlean{PeriodProfile}. In \cmlean{PeriodRecency},
+\texttt{belowPeriod\_deriv} proves the pointwise formula and
+\texttt{normOp\_profile} identifies the resulting function almost
+everywhere with the value of the bounded operator on $L^2$.
+
+By Theorem~\ref{thm:plancherel_normalized}, in the logarithmic
+coordinate the Fourier transforms satisfy
+\[
+  \widehat{U(y\mapsto-2\sqrt{2y}\,E_r'(y))}\,(\xi)
+    =\frac{|\Gamma(3/4+i\xi)|^2}{\Gamma(3/2)}\,
+         \widehat{UF_r}(\xi)
+  \quad\text{for almost every }\xi .
+\]
+The gamma function has no zeros, and Stirling's formula gives decay
+of the multiplier to zero as $|\xi|\to\infty$.
+Thus the differentiated data determine $F_r$ uniquely, but the inverse
+on the range in $L^2$ is unbounded. Indeed, unit vectors supported in
+successive frequency bands $[j,j+1]$ are sent to vectors whose norms
+tend to zero. This conclusion concerns the full half-line. The
+identity for these theta profiles gives no modular action on general
+event histories.
 
 %% =====================================================================
 \section{Part XVI: The cube and the sphere}
@@ -5054,7 +5312,7 @@ decomposition belong to \(QH^1\) before they belong to strict cohomology. The
 $NAK$ decomposition is the Iwasawa decomposition of $\mathrm{SL}_2(\R)$ into
 shears $N$, dilations $A$ and rotations $K$.
 
-\subsection{The boundary side of $NAK$: magnetic and Dirac operators}
+\subsection{The boundary side of \texorpdfstring{$NAK$}{NAK}: magnetic and Dirac operators}
 \label{subsec:magnetic_dirac_kp}
 Let $G=\mathrm{SL}_2(\R)=NAK$ as in Section~\ref{subsec:quasi_cohomology_layer}, and let
 $M=\{\pm1\}$ and $P=MAN$. The circle $K/M=G/P$ is the boundary of the upper
@@ -5175,7 +5433,7 @@ construct no broken-lattice datum for this example.
 
 This part lists targets that remain open in the framework.
 
-\subsection{The deformation problem $\mathcal{R}_\varepsilon$}
+\subsection{The deformation problem \texorpdfstring{$\mathcal{R}_\varepsilon$}{Rε}}
 
 \begin{problem}[Bessel--Mordell deformation]
 \label{conj:deformation}
@@ -5458,7 +5716,8 @@ section as it was. The statements on the half-lattice face in
 Remark~\ref{rem:rep_lift_halflattice} and their proofs, and the proof of the
 remark after Lemma~\ref{lem:eichler_defect} that the defect is not zero, were
 also written by Claude, on 25 and 26~December. In the same days Claude proved in Lean the statements that
-the README file in \texttt{lean/CompletionMachine}, in the repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved, and at my request it rewrote the text of the
+the \href{https://github.com/johnzfitch/lean-proofs/blob/6f5f0be6b9874407e8432dd574f9b417e0699519/lean/CompletionMachine/README.md}{earlier README}
+in \texttt{lean/CompletionMachine} lists as proved, and at my request it rewrote the text of the
 paper to make it simpler to read. On 24~December sessions on Claude
 Opus~5.6, which were given the paper without the earlier findings, checked
 the statements and proofs of Sections 3, 4, 6 to~9, 11, 13, 16 and~17 again.
@@ -5476,6 +5735,19 @@ of the operators in Theorem~\ref{thm:liouville}. The first draft of the present 
 was written on 22~December by a session on Claude Fable~5.2, from exports
 of the conversation, the files and their commits, and the log of the
 revision.
+
+On 28~December 2026, in response to my question about further uses of
+the mathematics of the paper, ChatGPT proposed the augmentation
+argument, the density and interpolation results and the period identity.
+At my request Codex formalized these results in Lean and wrote the
+additions to Sections~\ref{sec:halflattice_face} and~\ref{sec:memory}.
+The links after the proofs point to
+\href{https://github.com/johnzfitch/lean-proofs/tree/3ad6e170cc763615059d7252c3a69ac92319ab7e/lean/CompletionMachine}{commit \texttt{3ad6e17} of \texttt{lean-proofs}}
+(Lean and Mathlib 4.35.0). The formal results allow any odd character
+modulo $f$ with $f>0$. Here we have kept the primitive character of
+Section~\ref{sec:halflattice_face}. The example following
+Corollary~\ref{cor:half_jets} and the inference about inversion after
+Proposition~\ref{prop:period_recency} are consequences proved only in the text.
 
 Each numbered theorem, lemma, proposition and corollary of this paper is
 followed by its proof; the one exception is
