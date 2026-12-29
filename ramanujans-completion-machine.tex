@@ -49,7 +49,7 @@
 \DeclareMathOperator{\erf}{erf}
 % Keep the formal statements fixed when either repository changes.
 \newcommand{\cmlean}[1]{%
-  \href{https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/#1.lean}{\texttt{#1.lean}}}
+  \href{https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/#1.lean}{\texttt{#1.lean}}}
 
 % unicode-math sets its symbols at \begin{document}, so these have to follow it
 \AtBeginDocument{%
@@ -2236,22 +2236,6 @@ $\widehat\chi(d^{-1}r)=\chi(d)\widehat\chi(r)$.
 Reindexing proves \eqref{eq:J_chi}, and the formula for $j^2$ gives
 \eqref{eq:shimura_theta}. No Fourier coefficient was divided out.
 
-\emph{Decay at the cusps.}
-At infinity the series decays exponentially. At any $x\in\Q$ write
-$z=x+s$ and expand the periodic function $n\mapsto\chi(n)e(n^2x)$
-in a finite Fourier series. Each resulting sum is of the form
-$\sum_n n\,e(sn^2+un)$ with $u\in\Q$. By Poisson summation on the
-Gaussian, followed by differentiation in $u$, this equals
-\[
-  \frac{(-2is)^{-1/2}}{2s}\sum_{m\in\Z}(m-u)
-                  \,e\bigl(-(m-u)^2/(4s)\bigr).
-\]
-The term with $m=u$, if present, vanishes. All other frequencies are
-bounded away from zero. Thus in a fixed sector $|\Re s|\leq M\Im s$
-the sum is $O(|s|^{-3/2}\exp(-\delta/|s|))$ for some $\delta>0$,
-since $\Im(-1/s)=\Im s/|s|^2$. This gives exponential decay after
-the weight-$3/2$ change of coordinate at $x$, and proves cuspidality.
-
 \noindent\emph{Lean.} \cmlean{ThetaLaw} proves the phase formula
 (\texttt{thetaPoint\_smul\_phase}), Fourier inversion
 (\texttt{unaryTheta\_dft}) and the laws \texttt{unaryTheta\_smul}
@@ -2261,10 +2245,96 @@ formal results below for the slash, the defects and the period
 integral. Indeed \texttt{reducedChar\_odd} gives oddness, the level
 parameter becomes $4h^2$, and the equality of the two characters on
 all integers gives identical series and identical factors $J$.
-In \cmlean{ThetaFactor},
-\texttt{unaryTheta\_cusp} gives the sector limit at the cusps
-$\gamma^{-1}\infty$ needed below. The argument above for all rational
-cusps is given here in the text.
+
+\paragraph{Exponential decay at every cusp.}
+The transformation law on $\Gamma$ controls the orbit of infinity.
+To treat every rational $x$, we use only periodicity of the
+coefficients. In fact, let $A\colon\Z\to\C$ have a positive integral
+period $F$ and put $\Theta_A(z)=\sum_{n\in\Z}nA(n)e(n^2z)$.
+For $z=x+s\in\HH$ write
+\[
+  w=-\frac1{2s},\qquad Y=\Im w=\frac{\Im s}{2|s|^2}.
+\]
+We claim that, for some $p>0$ depending on $x$ and $F$,
+\[
+  |\Theta_A(x+s)|=O\bigl(|s|^{-3/2}e^{-pY}\bigr)
+  \qquad (Y\longrightarrow\infty).
+\]
+The estimate is uniform in $\Re w$.
+
+\emph{Proof.} For $x=a/b$ with $b>0$, the twist $A(n)e(n^2x)$
+has period $bF$, since $((n+bF)^2-n^2)x=2naF+abF^2$.
+Thus Fourier inversion writes $\Theta_A(x+s)$
+as a finite linear combination of
+\[
+  S_u(s)=\sum_{n\in\Z}n\,e(n^2s+nu)
+        =\frac{1}{2\pi i}\,\partial_v B(u,2s),
+  \qquad u=\frac{r}{bF},\quad 0\leq r<bF.
+\]
+In Jacobi inversion above, $-1/w=2s$. Differentiate in $v$ at $u$
+and divide by $2\pi i$. The derivative of the exponential contributes
+$wu$ and the derivative of $B(wv,w)$ contributes $wn$ in the
+$n$th term. Completing the square gives
+\[
+  S_u(s)=(-iw)^{1/2}w\sum_{n\in\Z}(n+u)\,
+             e\bigl((n+u)^2w/2\bigr).
+\]
+The differentiated series converge normally on compact subsets.
+The factor $n+u$ kills the term with $n+u=0$ whenever it occurs.
+For all other terms $|n+u|\geq 1/(bF)$. For $Y\geq1$, separating
+one unit of height gives
+\[
+  \sum_{n\in\Z}|n+u|\,e^{-\pi(n+u)^2Y}
+   \leq e^{-\pi(Y-1)/(bF)^2}
+        \sum_{n\in\Z}|n+u|\,e^{-\pi(n+u)^2}.
+\]
+The last sum is finite. As $|w|=1/(2|s|)$, summing over the modes
+proves the claim, even with $p=\pi/(bF)^2$.
+
+\emph{Approach in a sector.} If $|\Re s|\leq M\Im s$ with $M\geq0$,
+then $|s|\leq (1+M)\Im s$. Consequently $Y\geq 1/(2(1+M)|s|)$ and
+\[
+  \Theta_A(x+s)=O\bigl(|s|^{-3/2}\exp(-\delta/|s|)\bigr)
+     \longrightarrow 0,\qquad \delta=\frac{p}{2(1+M)}.
+\]
+
+\emph{Change of coordinates.} Now take $A=\chi$ and any
+$g=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)
+\in\mathrm{SL}_2(\Z)$. For $c\ne0$ set $x=a/c$ and $s=g\tau-x$.
+The determinant identity gives
+\[
+  s=-\frac1{c(c\tau+d)},\qquad
+  w=\frac{c(c\tau+d)}2,\qquad Y=\frac{c^2}2\Im\tau .
+\]
+Thus, for some $\eta>0$,
+\[
+  \frac{|\Theta_\chi(g\tau)|}{|c\tau+d|^{3/2}}
+    =O\bigl(\exp(-\eta\Im\tau)\bigr)
+    \qquad(\Im\tau\longrightarrow\infty),
+\]
+uniformly in $\Re\tau$. Indeed the power of $|c\tau+d|$ cancels
+and we can take $\eta=pc^2/2$. For $c=0$ we have $|d|=1$ and
+$\Im(g\tau)=\Im\tau$. The defining series gives the same estimate
+with $\eta=2\pi$, by factoring out its first exponential for
+$\Im\tau\geq1$. This proves cuspidality at every cusp without
+requiring $g$ to lie in $\Gamma$.
+
+\noindent\emph{Lean.} In \cmlean{RationalCusp},
+\texttt{hasSum\_shiftedTheta} expands the shifted series. The proof
+uses Mathlib's Jacobi derivative identity and its bound for the
+absolute Gaussian sum, taking the minimum of finitely many positive
+rates. Lean proves that a positive rate exists. The explicit choices
+above follow from the tail estimate in the text.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Inverted height, periodic $A$ & \texttt{unaryTheta\_height\_decay}\\
+Sector estimate, periodic $A$ & \texttt{unaryTheta\_rational\_decay}\\
+Sector estimate for $\chi$ & \texttt{dirichletTheta\_rational\_decay}\\
+Limit at each rational $x$ & \texttt{unaryTheta\_rational\_cusp}\\
+All $g\in\mathrm{SL}_2(\Z)$ & \texttt{unaryTheta\_slash\_decay}
+\end{tabular}
+\end{center}
 
 \paragraph{The automorphy factor.}
 The function $J_\chi$ in \eqref{eq:J_chi} has the following properties.
@@ -3015,7 +3085,9 @@ In particular the character induced from $\chi_3$ at modulus $12$
 has $h=6$ and level $144$, just as at modulus $6$.
 
 \noindent\emph{Lean.} The formal proof tests the transformation laws.
-The estimate at all rational cusps is proved separately above.
+The analytic hypotheses are verified by
+\texttt{differentiableOn\_unaryTheta} in \cmlean{ThetaFactor} and
+\texttt{unaryTheta\_slash\_decay} in \cmlean{RationalCusp}.
 In \cmlean{ThetaUniqueness}, \texttt{unaryTheta\_zero\_iff} isolates
 the first nonzero coefficient on the imaginary axis. The period
 argument on the Fourier support is
@@ -6047,7 +6119,7 @@ argument, the density and interpolation results and the period identity.
 At my request Codex formalized these results in Lean and wrote the
 additions to Sections~\ref{sec:halflattice_face} and~\ref{sec:memory}.
 The links after the proofs point to
-\href{https://github.com/johnzfitch/lean-proofs/tree/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine}{commit \texttt{e6cd604} of \texttt{lean-proofs}}
+\href{https://github.com/johnzfitch/lean-proofs/tree/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine}{commit \texttt{cb3a4f2} of \texttt{lean-proofs}}
 (Lean and Mathlib 4.35.0). At my request Codex then checked where primitivity entered and revised
 the half-lattice results for every odd Dirichlet character of positive
 modulus. It wrote the argument for the transformation law following
@@ -6056,6 +6128,10 @@ at rational cusps. I then asked for the least level in terms of the
 conductor and modulus. Codex derived the formula in
 Theorem~\ref{thm:theta_level}, proved the level criterion in Lean,
 wrote the proof here and revised the applications to use that level.
+On 29~December, at my request, Codex formalized decay at all rational
+cusps and rewrote that argument in Section~\ref{sec:halflattice_face}.
+It proved the sector estimate for periodic coefficients and the uniform
+estimate in every integral cusp coordinate for odd characters.
 The example following
 Corollary~\ref{cor:half_jets} and the inference about inversion after
 Proposition~\ref{prop:period_recency} are consequences proved only in the text.

@@ -8,7 +8,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 **DOI:** [10.5281/zenodo.25740928](https://doi.org/10.5281/zenodo.25740928) (all versions; resolves to the latest). Release `v1.0.0` is archived as [10.5281/zenodo.25740929](https://doi.org/10.5281/zenodo.25740929).
 
-The paper is [`ramanujans-completion-machine.pdf`](ramanujans-completion-machine.pdf), 92 pages in this revision. This repository also has the LaTeX source and the code.
+The paper is [`ramanujans-completion-machine.pdf`](ramanujans-completion-machine.pdf), 93 pages in this revision. This repository also has the LaTeX source and the code.
 
 ## Abstract
 
@@ -40,9 +40,9 @@ We end with problems on a deformation between the Bessel–Voronoi and Mordell k
 
 ## Lean proofs
 
-Results of this paper are proved in Lean 4 with Mathlib, in [`lean/CompletionMachine`](https://github.com/johnzfitch/lean-proofs/tree/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine) of the repository [`lean-proofs`](https://github.com/johnzfitch/lean-proofs). The `README.md` there says which statements are proved, where the formal statement differs from the paper, and what is not formalized.
+Results of this paper are proved in Lean 4 with Mathlib, in [`lean/CompletionMachine`](https://github.com/johnzfitch/lean-proofs/tree/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine) of the repository [`lean-proofs`](https://github.com/johnzfitch/lean-proofs). The `README.md` there says which statements are proved, where the formal statement differs from the paper, and what is not formalized.
 
-The additions in this revision use Lean and Mathlib 4.35.0 at [commit `e6cd604`](https://github.com/johnzfitch/lean-proofs/commit/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2). The half-lattice results apply to every odd Dirichlet character modulo a positive integer f, including imprimitive characters. Section 11.1 proves the transformation law by finite Fourier inversion.
+The additions in this revision use Lean and Mathlib 4.35.0 at [commit `cb3a4f2`](https://github.com/johnzfitch/lean-proofs/commit/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202). The half-lattice results apply to every odd Dirichlet character modulo a positive integer f, including imprimitive characters. Section 11.1 proves the transformation law by finite Fourier inversion.
 
 ### Theorem 11.8 · Exact level of the unary theta series
 
@@ -50,20 +50,23 @@ Write h<sub>χ</sub> = lcm(cond χ, rad f), where rad f is the product of the di
 
 Example 2.7 distinguishes the level of the original lattice from the level of the shadow. Inducing the character of conductor 3 to modulus 9 leaves its level at 36. Inducing it to modulus 6 removes the even terms and raises the level to 144. Modulus 12 gives the same series as modulus 6.
 
-For the applications, use the reduced character at modulus h<sub>χ</sub> in the Lean statements parametrized by a modulus. It agrees with χ on every integer. The slash, defect and period results then hold on Γ<sub>0</sub>(N<sub>χ</sub>), and the augmentation, density and interpolation results hold on Γ<sub>1</sub>(N<sub>χ</sub>). The all-cusps decay estimate is proved in the paper. The Lean level criteria concern the transformation laws.
+For the applications, use the reduced character at modulus h<sub>χ</sub> in the Lean statements parametrized by a modulus. It agrees with χ on every integer. The slash, defect and period results then hold on Γ<sub>0</sub>(N<sub>χ</sub>), and the augmentation, density and interpolation results hold on Γ<sub>1</sub>(N<sub>χ</sub>). The Lean level criteria concern the transformation laws.
+
+Section 11.1 also proves exponential decay at every cusp. The sector bound holds for any periodic complex coefficient sequence. For odd χ the weight-3/2 normalized series decays exponentially after every SL₂(ℤ) change of coordinates, uniformly in the real part. Lean proves the existence of positive rates. The paper also gives explicit choices.
 
 | Statement | Result | Lean source |
 |---|---|---|
-| §11.1 | Least period, reduced character and Fourier support | [CharacterModulus.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/CharacterModulus.lean) |
-| §11.1 | Quadratic phase, transformation law and automorphy factor | [ThetaLaw.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/ThetaLaw.lean) and [ThetaFactor.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/ThetaFactor.lean) |
-| Theorem 11.8 | Uniqueness for odd sequences, lower bound and both exact level criteria | [ThetaUniqueness.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/ThetaUniqueness.lean) and [MinimalThetaLevel.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/MinimalThetaLevel.lean) |
-| Lemmas 11.1–11.3 | Eichler integral, defect and radial limits | [HalfLattice.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/HalfLattice.lean), [EichlerDefect.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/EichlerDefect.lean), [RadialLimit.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/RadialLimit.lean) and [QuantumModular.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/QuantumModular.lean) |
-| Proposition 11.5 | The augmentation sequence does not split and the defect class is nonzero | [Augmentation.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/Augmentation.lean) |
-| Proposition 11.6 | Every tail of one sequence of defects has dense span in the compact-open topology | [DefectDensity.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/DefectDensity.lean) |
-| Corollary 11.7 | Exact matching of a holomorphic target at any finite list of points and derivative orders | [FiniteJets.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/FiniteJets.lean) |
-| Proposition 16.25 | Differentiation below the cusp gives the normalized operator at weight 3/2 | [PeriodProfile.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/PeriodProfile.lean) and [PeriodRecency.lean](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/PeriodRecency.lean) |
+| §11.1 | Least period, reduced character and Fourier support | [CharacterModulus.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/CharacterModulus.lean) |
+| §11.1 | Quadratic phase, transformation law and automorphy factor | [ThetaLaw.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/ThetaLaw.lean) and [ThetaFactor.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/ThetaFactor.lean) |
+| §11.1 | Exponential decay at every rational cusp and in every integral cusp coordinate | [RationalCusp.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/RationalCusp.lean) |
+| Theorem 11.8 | Uniqueness for odd sequences, lower bound and both exact level criteria | [ThetaUniqueness.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/ThetaUniqueness.lean) and [MinimalThetaLevel.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/MinimalThetaLevel.lean) |
+| Lemmas 11.1–11.3 | Eichler integral, defect and radial limits | [HalfLattice.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/HalfLattice.lean), [EichlerDefect.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/EichlerDefect.lean), [RadialLimit.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/RadialLimit.lean) and [QuantumModular.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/QuantumModular.lean) |
+| Proposition 11.5 | The augmentation sequence does not split and the defect class is nonzero | [Augmentation.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/Augmentation.lean) |
+| Proposition 11.6 | Every tail of one sequence of defects has dense span in the compact-open topology | [DefectDensity.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/DefectDensity.lean) |
+| Corollary 11.7 | Exact matching of a holomorphic target at any finite list of points and derivative orders | [FiniteJets.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/FiniteJets.lean) |
+| Proposition 16.25 | Differentiation below the cusp gives the normalized operator at weight 3/2 | [PeriodProfile.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/PeriodProfile.lean) and [PeriodRecency.lean](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/PeriodRecency.lean) |
 
-For the build and axiom checks, see [Verification](https://github.com/johnzfitch/lean-proofs/blob/e6cd604e6d93d21167dbb3ebd5f5d70e3a50d1d2/lean/CompletionMachine/README.md#verification).
+For the build and axiom checks, see [Verification](https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/README.md#verification).
 
 ## The source
 
