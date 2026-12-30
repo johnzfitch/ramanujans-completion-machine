@@ -47,6 +47,9 @@
 \newcommand{\hol}{\mathrm{hol}}
 \newcommand{\comp}{\mathrm{comp}}
 \DeclareMathOperator{\erf}{erf}
+% Keep the formal statements fixed when either repository changes.
+\newcommand{\cmlean}[1]{%
+  \href{https://github.com/johnzfitch/lean-proofs/blob/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine/#1.lean}{\texttt{#1.lean}}}
 
 % unicode-math sets its symbols at \begin{document}, so these have to follow it
 \AtBeginDocument{%
@@ -129,22 +132,23 @@ wall: Bessel--Voronoi (Lambert walls), Mordell (Appell walls), Eichler
 integrals (half-lattice walls), false-theta / quantum-modular cocycles
 (sign walls), and generalized error functions (indefinite walls).
 
-We work out the rank-one half-lattice face in detail
-(Lemmas \ref{lem:halflattice_eichler}--\ref{lem:radial_regularization}).
-The transformation defect of $P_\chi = \sum_{n \geq 1} \chi(n) q^{n^2}$
-is a period integral of a weight-$3/2$ theta series, with a sign that
-depends on the side of the cusp and with a named branch. The radial
-limits of $P_\chi$ form a quantum modular form. We do not construct a
-completion for this face. The other four faces are quoted from the
-literature. The higher-rank statements rest on the work of Vign\'eras,
+For any odd Dirichlet character $\chi$ modulo $f>0$, the defect of
+$P_\chi=\sum_{n\geq 1}\chi(n)q^{n^2}$ is a period integral of a
+weight-$3/2$ theta series. We prove that the least level of this series
+is $N_\chi=4\operatorname{lcm}(\operatorname{cond}\chi,\operatorname{rad} f)^2$.
+We give the branch and sign on each side of the cusp. The radial limits
+form a quantum modular form. On $\Gamma_1(N_\chi)$ the defect class is
+nonzero in the smallest coefficient module, yet every tail of one
+sequence of defects spans a dense subspace of $\mathcal O(\HH)$ in
+the compact-open topology.
+The other four faces are quoted from the literature. The higher-rank statements rest on the work of Vign\'eras,
 Zwegers, Alexandrov--Banerjee--Manschot--Pioline and Nazaroglu, and they
 are programme statements. We also show that the ambient shadow tower
 $\Sh_{\amb}^\bullet$ is a contravariant graded functor under linear
 pullbacks of anomaly sectors. The Orlik--Solomon algebra serves only as
 a comparison invariant (Section~\ref{sec:os_comparison}).
 
-Section~\ref{sec:memory} is a separate result on the memory setting,
-related to the programme by analogy only. A Liouville unitary turns the
+In the memory setting (Section~\ref{sec:memory}), a Liouville unitary turns the
 Petersson recency operator $L_k$ into $-\partial_t^2 + (k-1)^2/4$, and
 the identity $V_0(k) + \lambda_0^{\mathrm{Roelcke}}(k) = 1/4$ holds. The
 half-density-normalized kernel
@@ -157,12 +161,13 @@ definite, but under Petersson measure it is \emph{not} a function of
 $L_k$. On a bounded interval the eigenvalues of the truncated operator
 are simple and strictly ordered, by total positivity.
 
-We end with open problems: a deformation $\mathcal{R}_\varepsilon$
-relating the Bessel--Voronoi and Mordell kernels, which share a Gaussian
-factor; a representation-lift problem for $\tau$-dependent triangular
-cocycle matrices; a surjectivity / converse classification toward
-identification of arithmetic L-function families with broken-lattice
-data via the Bessel face; and a criterion for canonical completions.
+At $k=3/2$, differentiating the period below a cusp gives the normalized
+operator on the theta profile above it, up to an explicit factor.
+
+We end with problems on a deformation between the Bessel--Voronoi and
+Mordell kernels, lifting triangular cocycles to representations,
+identifying arithmetic $L$-function families from the Bessel face,
+and choosing canonical completions.
 \end{abstract}
 
 \tableofcontents
@@ -180,15 +185,16 @@ so $x - \lfloor x \rfloor$ has period $1$. So $F$ cannot be
 \emph{completed} with the constants alone, and it can be completed with
 the constants and the staircase.
 
-We ask the same question for functions on the upper half-plane, with
-modular transformations in place of the shifts. Let $\chi$ be the
+On the upper half-plane we ask the same question, replacing shifts by
+modular transformations. Let $\chi$ be the
 character modulo $3$ with $\chi(1) = 1$ and $\chi(2) = -1$, and put
 $q = e^{2\pi i \tau}$. The theta series
 \[
   \Theta_\chi(\tau) \;=\; \sum_{n \in \Z} n\, \chi(n)\, q^{n^2}
   \;=\; 2\,\bigl( q - 2q^4 + 4q^{16} - 5q^{25} + \cdots \bigr)
 \]
-runs over all integers, and it is a modular form of weight $3/2$. Now
+runs over all integers. It is a modular form of weight $3/2$ and
+least level $36$ (Theorem~\ref{thm:theta_level}). Now
 leave out the factor $n$. Over all integers the sum of
 $\chi(n)\, q^{n^2}$ is zero, because $\chi(-n) = -\chi(n)$. So we keep
 only the positive integers. The series
@@ -218,8 +224,11 @@ constructed. The remark at the end of
 Section~\ref{sec:noncollapse} says what is proved, what is quoted and
 what is programme. If you want
 to see one complete argument first, read
-Section~\ref{sec:halflattice_face}. Section~\ref{sec:memory} is a
-separate result on a recency operator, and it can be read alone.
+Section~\ref{sec:halflattice_face}. There the defect obstructs a
+completion in the smallest coefficient module, although a correction
+in it can pass any finite list of pointwise tests of invariance.
+The spectral theory of Section~\ref{sec:memory} can be read on its own.
+Its last subsection returns to the period of the half-lattice projector.
 
 %% =====================================================================
 \section*{Notational conventions}
@@ -232,6 +241,20 @@ root, $z^{1/2} = e^{(1/2)\log z}$ with $\arg z \in (-\pi, \pi]$,
 except where another branch is named
 (Lemma~\ref{lem:eichler_defect}; see Appendix~\ref{app:branch}).
 For $z = it$ with $t > 0$, $(it)^{-1/2} = e^{-i\pi/4} t^{-1/2}$.
+
+In the half-lattice face, $\chi$ denotes any odd Dirichlet character
+modulo a positive integer $f$. We extend it by zero off the units, so
+$\chi(n)=0$ when $(n,f)>1$. Throughout, $f$ denotes the modulus, which
+can be larger than the conductor. Oddness means $\chi(-1)=-1$ and
+excludes $f=1,2$. Write
+\[
+  h_\chi=\operatorname{lcm}(\operatorname{cond}\chi,\operatorname{rad} f),
+  \qquad \operatorname{rad} f=\prod_{p\mid f,\ p\ \mathrm{prime}}p,
+  \qquad N_\chi=4h_\chi^2.
+\]
+The least period of the extended character is $h_\chi$. The least
+modular level of its weight-$3/2$ theta series is $N_\chi$
+(Theorem~\ref{thm:theta_level}).
 
 A lattice $\Lambda$ is a free finitely generated $\Z$-module equipped
 with a nondegenerate symmetric bilinear form
@@ -329,11 +352,13 @@ throughout the paper.
 The statements of the paper are of three kinds, and each statement
 says which kind it is. \emph{Proved in the text}: the linear algebra
 of Parts~II and~III; the formal cohomological statements of Part~VI;
-the half-lattice face of Section~\ref{sec:halflattice_face}, its
-packaging in Part~VII, and the answer to the representation-lift problem
+the half-lattice face of Section~\ref{sec:halflattice_face}, including
+Propositions~\ref{prop:half_augmentation} and~\ref{prop:half_density}
+and Corollary~\ref{cor:half_jets}, its packaging in Part~VII, and the answer to the representation-lift problem
 for it (Remark~\ref{rem:rep_lift_halflattice}); Proposition~\ref{prop:bisection};
 the K\"unneth rule for the ambient tower (Theorem~\ref{thm:kunneth});
-and the memory results of Section~\ref{sec:memory}. \emph{Quoted
+and the memory results of Section~\ref{sec:memory}, including the period
+identity in Proposition~\ref{prop:period_recency}. \emph{Quoted
 from the literature}: the other four faces
 (Proposition~\ref{prop:five_faces} and
 Sections~\ref{sec:lambert_face}--\ref{sec:indefinite_face}), with
@@ -583,17 +608,33 @@ series $\sum_{n \in \Z}\sgn(n)q^{n^2/N}$ vanishes identically.) In the
 fifth row the lattice has signature $(p, 1)$, and $V_- = \R$ is a
 negative line.
 
-The third row is a finite combination of broken objects. Let $f$ be
-the conductor of $\chi$, and take $\Lambda = \Z$, $Q(x) = f^2x^2$ and
+The third row is a finite combination of broken objects. For $\chi$
+modulo $f$, take $\Lambda = \Z$, $Q(x) = f^2x^2$ and
 the wall $L_1(x) = x$ of type $1/2$. For $0 < r < f$ the coset
 $\mu = r/f$ lies in $\Lambda^\vee = \tfrac{1}{2f^2}\Z$, and
 $F_{\fD,\,r/f}(\tau, 0) = \sum_{n > 0,\ n \equiv r\,(f)} q^{n^2}$. So
 \[
   P_\chi \;=\; \sum_{r=1}^{f-1} \chi(r)\, F_{\fD_{1/2},\,r/f}(\tau, 0).
 \]
-The smallest level of this datum is $N = 4f^2$, the level of the group
-$\Gamma_0(4f^2)$ of Section~\ref{sec:halflattice_face}. In the
-introduction we call $P_\chi$ itself a broken object.
+Since $Q(1/(2f^2))=1/(4f^2)$, the least level of this lattice datum
+in Definition~\ref{def:datum}(v) is $4f^2$. The same $P_\chi$ has a
+second presentation. Replace $f$ throughout the construction by
+$h_\chi$ and group the integers by their residues modulo $h_\chi$.
+The coefficients agree term by term by Section~\ref{sec:halflattice_face}.
+The new lattice has level $N_\chi$, which in this presentation coincides
+with the least modular level of the shadow $\Theta_\chi$.
+
+The modulus matters in this sum. For instance, let $\chi_3$ be the
+character of the introduction and $\chi_6$ the character it induces
+modulo $6$. Both have conductor $3$. Removing the even terms gives
+\[
+  P_{\chi_6}(\tau)=P_{\chi_3}(\tau)-\chi_3(2)P_{\chi_3}(4\tau)
+                 =P_{\chi_3}(\tau)+P_{\chi_3}(4\tau).
+\]
+In particular the coefficient of $q^4$ changes from $-1$ to zero.
+The two shadows have levels $36$ and $144$, respectively. By contrast,
+inducing $\chi_3$ to modulus $9$ leaves every coefficient unchanged.
+Here the original lattice has level $324$ and the shadow has level $36$.
 
 The first row is not the broken object of a datum on $\Z$, because the
 exponent $n$ is not a quadratic form. Expanding the wall factor gives
@@ -1191,13 +1232,14 @@ following holds.
       $h(w; \tau) = \int_{\R} e^{\pi i \tau x^2 - 2\pi w x}/\cosh(\pi x)
       \, dx$ is Mordell's integral
       \cite[Proposition~1.5]{Zwegers}.
-\item \emph{Half-lattice / Eichler.} For $\chi$ an odd primitive
-      Dirichlet character, the half-lattice projector
+\item \emph{Half-lattice / Eichler.} For any odd Dirichlet character
+      $\chi$ modulo $f>0$, the half-lattice projector
       $P_\chi(\tau) = \sum_{n \geq 1} \chi(n) q^{n^2}$ is the
       holomorphic Eichler integral of the weight-$3/2$ unary theta
       $\Theta_\chi(\tau) = \sum_n n \chi(n) q^{n^2}$
-      (Lemma~\ref{lem:halflattice_eichler}), and its transformation
-      defect is the period integral of Lemma~\ref{lem:eichler_defect}.
+      of least level $N_\chi$ (Lemma~\ref{lem:halflattice_eichler} and
+      Theorem~\ref{thm:theta_level}). The defect of $P_\chi$ on
+      $\Gamma_0(N_\chi)$ is given by Lemma~\ref{lem:eichler_defect}.
 \item \emph{Sign / false theta / quantum.} The false theta functions
       $F_{j,N}(\tau) = \sum_{n \equiv j \,(2N)} \sgn(n)\, q^{n^2/4N}$,
       $1 \leq j \leq N-1$, are holomorphic Eichler integrals of
@@ -1273,7 +1315,7 @@ Theorem~\ref{thm:lax_cocycle}(3).
 
 Let $G$ be a group acting linearly on the right on a complex vector
 space $\mathcal{F}$ of functions; we write $F \mapsto F|g$. In the
-half-lattice face, $G$ is $\Gamma_0(4f^2)$ or a subgroup,
+half-lattice face, $G$ is $\Gamma_0(N_\chi)$ or a subgroup,
 $\mathcal{F}$ is the space of all functions on $\HH$, and the action
 is the slash of Section~\ref{sec:halflattice_face}. For other faces
 the group may be $\mathrm{SL}_2(\Z)$ with a multiplier system, a
@@ -1362,7 +1404,7 @@ coefficient module for $F$.
       \[
         D(F) \;\in\; Z^1( G,\, \fM ).
       \]
-      In the half-lattice face ($F = P_\chi$, $G = \Gamma_0(4f^2)$,
+      In the half-lattice face ($F = P_\chi$, $G = \Gamma_0(N_\chi)$,
       the slash of Section~\ref{sec:halflattice_face}), its values
       are, for $c \neq 0$ and $\Re(c\tau + d) \neq 0$,
       \[
@@ -1485,13 +1527,16 @@ object is $0$. So the notion of completion has content only
 for coefficient modules that do not contain $F$, and we call $F$
 \emph{non-trivial relative to $\fM$} when $F \notin \fM$. For the
 slash of Section~\ref{sec:halflattice_face} on
-$\Gamma = \Gamma_0(4f^2)$ no coefficient module has this property.
+$\Gamma = \Gamma_0(N_\chi)$ no coefficient module has this property.
 There $-I \in \Gamma$ acts as $-1$, so $D_{-I}(F) = -2F$ lies in every
 coefficient module, and $\mathcal{F}^\Gamma = 0$. For this reason the
 completion problem for the half-lattice face is posed on a subgroup
-that does not contain $-I$, such as $\Gamma_1(4f^2)$, on which
-$J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$. We do not decide
-whether $P_\chi$ lies in the span of its defects over $\Gamma_1(4f^2)$.
+that does not contain $-I$, such as $\Gamma_1(N_\chi)$, on which
+$J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$. On this subgroup,
+Proposition~\ref{prop:half_augmentation} shows that $P_\chi$ lies outside
+the span of its defects. Proposition~\ref{prop:half_density} shows that
+it lies in the closure of that span for uniform convergence on compact
+subsets of $\HH$.
 \end{remark*}
 
 \begin{theorem}{Completion torsor}{completion_torsor}
@@ -1741,7 +1786,7 @@ mixed-weight slash is
 \begin{theorem}{Triangular cocycle for half-lattice / Eichler face}{triangular_cocycle}
 For the half-lattice / Eichler face of
 Section~\ref{sec:halflattice_face}, take $F = P_\chi$,
-$G = \Gamma = \Gamma_0(4f^2)$ and $J = J_\chi$, and put
+$G = \Gamma = \Gamma_0(N_\chi)$ and $J = J_\chi$, and put
 \begin{equation}
   M(\gamma, \tau)
   \;:=\; \begin{pmatrix} 1 & \varphi(\gamma, \tau) \\ 0 & 1 \end{pmatrix},
@@ -1920,6 +1965,13 @@ least common multiple. Nothing here excludes invariance under a
 larger group.
 \end{proof}
 
+For two unary theta series with odd characters $\chi$ and $\psi$,
+the least level at which both transformation laws hold is
+$\operatorname{lcm}(N_\chi,N_\psi)=4\operatorname{lcm}(h_\chi,h_\psi)^2$
+by Theorem~\ref{thm:theta_level}. Their product transforms there with
+the product of the two factors. Minimality here concerns the two
+laws separately.
+
 \begin{remark}[Memory interpretation]
 In the memory setting of Section~\ref{sec:memory} one may think of
 $\fD_A$ and $\fD_B$ as two prior session contexts, each consistent at
@@ -2012,21 +2064,23 @@ attention approximates the kernel of Section~\ref{sec:memory}.
 \label{sec:five_faces}
 %% =====================================================================
 
-We work out the rank-one half-lattice face in detail (Lemmas
-\ref{lem:halflattice_eichler}--\ref{lem:radial_regularization}), and
+We work out the rank-one half-lattice face in detail and
 state the other four faces with citations. We chose the half-lattice case
 because it shows the structure of the framework (a defect,
 its period integral, and its boundary values on $\Q$) without
 the extra machinery of Vign\'eras smoothing. For this face
-we compute the defect and its radial limits. We do not construct a
-completion for it.
+we compute the defect on $\Gamma_0(N_\chi)$ and its radial limits.
+On $\Gamma_1(N_\chi)$ we show why the smallest coefficient module
+admits no completion, despite the approximation property of its
+elements. Theorem~\ref{thm:theta_level} proves that the level is sharp
+for the shadow.
 
 \subsection{Half-lattice / Eichler face}
 \label{sec:halflattice_face}
 
-Let $\chi$ be an odd primitive Dirichlet character of conductor $f$, so
-that $\chi(-n) = -\chi(n)$. In the introduction we had $f = 3$. The
-associated weight-$3/2$ unary theta
+Let $f$ be a positive integer and $\chi$ any odd Dirichlet character
+modulo $f$, so that $\chi(-n)=-\chi(n)$. The example in the introduction
+has $f=3$. The associated weight-$3/2$ unary theta
 series is
 \[
   \Theta_\chi(\tau) \;:=\; \sum_{n \in \Z} n\, \chi(n)\, q^{n^2}.
@@ -2038,23 +2092,54 @@ and $-n$ are equal, so $\Theta_\chi(\tau) = 2 \sum_{n \geq 1} n\,
   P_\chi(\tau) \;:=\; \sum_{n \geq 1} \chi(n)\, q^{n^2}.
 \]
 
+\paragraph{The least period, including the zeros.}
+Write $h=h_\chi$ and $C_\chi=\operatorname{cond}\chi$. Both
+$C_\chi$ and $\operatorname{rad} f$ divide $f$, so $h\mid f$.
+The primitive character inducing $\chi$ has modulus $C_\chi$.
+Induce it instead to modulus $h$, calling the result $\chi_h$.
+An integer is a unit modulo $h$ exactly when it is a unit modulo $f$,
+since the two moduli have the same prime divisors. On these integers
+both characters agree with the primitive one and elsewhere both
+vanish. Thus
+\[
+  \chi_h(n)=\chi(n)\quad(n\in\Z),\qquad
+  P_{\chi_h}=P_\chi,\qquad \Theta_{\chi_h}=\Theta_\chi.
+\]
+In particular $h$ is a period.
+
+Conversely, if $t>0$ is a period, so is $s=\gcd(t,f)$ by B\'ezout's
+identity. Every integer congruent to $1$ modulo $s$ has character
+value $1$. In particular the character on $(\Z/f\Z)^\times$ is
+trivial on the kernel of reduction to $(\Z/s\Z)^\times$.
+This reduction is onto, since a representative prime to $s$ can
+be chosen congruent to $1$ at every prime dividing $f$ but not $s$,
+by the Chinese remainder theorem. Thus the character on units factors
+through $s$, so $C_\chi\mid s$. If a prime $p\mid f$ did not divide
+$s$, an integer congruent to $1$ modulo $s$ and $0$ modulo $p$ would
+have character value both $1$ and $0$. Hence $\operatorname{rad} f\mid s$,
+giving $h\mid s\mid t$.
+
+\noindent\emph{Lean.} In \cmlean{CharacterModulus},
+\texttt{reducedChar\_int} identifies the two sequences and
+\texttt{character\_period\_iff} characterizes all their periods.
+
 \paragraph{The group, the automorphy factor and the slash.}
 To compare $P_\chi(\gamma\tau)$ with $P_\chi(\tau)$ we need an automorphy
 factor of weight $1/2$, which is a square root of $c\tau + d$ up to a
 root of unity. A square root has two values. We avoid the choice by taking
 the factor from the theta functions themselves.
 
-Everything in this subsection is stated for the group
+Throughout this subsection we use
 \[
-  \Gamma \;:=\; \Gamma_0(N), \qquad N := 4f^2 ,
+  \Gamma := \Gamma_0(N), \qquad N := N_\chi = 4h^2 ,
 \]
-and $\gamma$ always denotes a matrix
+and write $\gamma$ for a matrix
 $\bigl(\begin{smallmatrix} a & b \\ c & d \end{smallmatrix}\bigr)
 \in \Gamma$ (a matrix, not its class modulo $\pm I$). Let
-$\theta(\tau) := \sum_{n \in \Z} q^{n^2}$. By Shimura's theorem on
-theta series with characters \cite{Shimura1973}, $\Theta_\chi$ is a
-cusp form of weight $3/2$ on $\Gamma$: for $\gamma \in \Gamma$ and
-$z \in \HH$,
+$\theta(\tau) := \sum_{n \in \Z} q^{n^2}$. The series $\Theta_\chi$
+is a cusp form of weight $3/2$ on $\Gamma$. We prove the transformation
+law at this level below (see also \cite{Shimura1973} for
+theta series with characters). For $\gamma\in\Gamma$ and $z\in\HH$,
 \begin{equation}
   \Theta_\chi(\gamma z)
   \;=\; \chi(d)\Bigl(\frac{-1}{d}\Bigr)
@@ -2074,18 +2159,198 @@ transformation law of $\theta^2$ on $\Gamma_0(4)$. Together they give
   J_\chi(\gamma, z) \;:=\; \chi(d)\,\frac{\theta(\gamma z)}{\theta(z)} .
   \label{eq:J_chi}
 \end{equation}
-The function $J_\chi$ is the automorphy factor used below. It has the
-following properties.
+
+\paragraph{The transformation law at the reduced modulus.}
+We prove \eqref{eq:shimura_theta} and \eqref{eq:J_chi} by finite Fourier
+inversion. This works even when the Gauss sum of $\chi$ vanishes.
+Write $e(x)=e^{2\pi i x}$ and put
+\[
+  B(v,w)=\sum_{n\in\Z} e(n^2w/2+nv),\qquad \theta(z)=B(0,2z).
+\]
+The product formula for $B$ gives $\theta(z)\ne 0$ on $\HH$.
+We use Jacobi inversion in the form
+\[
+  B(v,-1/w)=(-iw)^{1/2}e(wv^2/2)\,B(wv,w).
+\]
+These are the product and inversion formulas for $\theta_3(\pi v\mid w)$
+(\href{https://dlmf.nist.gov/20.5.E3}{DLMF 20.5.3} and
+\href{https://dlmf.nist.gov/20.7.E32}{20.7.32}).
+
+\emph{The two-variable law.}
+For $\gamma\in\Gamma_0(4)$ put $D=cz+d$ and $j=\theta(\gamma z)/\theta(z)$.
+Then
+\[
+  B(v,2\gamma z)=j\,e(cDv^2/4)\,B(Dv,2z),
+  \qquad j^2=\Bigl(\frac{-1}{d}\Bigr)D .
+\]
+Here are details of the reduction to inversion. On $w=2z$ the matrix
+acting is $\bigl(\begin{smallmatrix}a&2b\\ c/2&d\end{smallmatrix}\bigr)
+\in\Gamma(2)$. For $w\mapsto w+2k$ the formula is periodicity, and
+for $-I$ it is evenness in $v$. For $w\mapsto w/(1+2kw)$ apply
+inversion twice, with the translation by $-2k$ between them.
+Writing $u=-1/w-2k$, the exponential factor is
+$e((u+wu^2)v^2/2)=e(k(1+2kw)v^2)$, the new argument is
+$wuv=-(1+2kw)v$, and the square of the scalar is $-uw=1+2kw$.
+The scalar itself is determined by $v=0$.
+These matrices generate $\Gamma(2)$. Adding even multiples of one row
+to the other reduces the larger absolute entry of the first column
+below the smaller one, since the entries have opposite parity.
+This leaves $(\pm1,0)^t$ and an even translation up to sign.
+The displayed law is preserved by composition. Indeed for
+$\gamma=\gamma_1\gamma_2$ we have $D=D_1(\gamma_2 z)D_2(z)$ and
+$cD=c_1D_1(\gamma_2 z)+c_2D_2(z)D_1(\gamma_2 z)^2$,
+where $D_i(z)=c_i z+d_i$, and $d\equiv d_1d_2\bmod 4$.
+
+\emph{Rational arguments and the phase.}
+Keep the weaker hypothesis $4h\mid c$ for now. Write $c=4hk$ and
+$u=r/h$ with $k,r\in\Z$. Put $\ell=cu/2=2kr$, so $Du=du+2\ell z$.
+Shifting the summation index gives
+\[
+  B(v+2\ell z,2z)=e(-\ell^2z-\ell v)B(v,2z).
+\]
+In the two-variable law at $u+s$ the resulting exponent is
+\[
+  cD(u+s)^2/4-\ell^2z-\ell(du+Ds)
+    =-dkr^2/h+cDs^2/4.
+\]
+Thus $B(u+s,2\gamma z)=j\,e(-dkr^2/h+cDs^2/4)B(du+Ds,2z)$.
+Differentiate at $s=0$ and divide by $2\pi i$. Normal convergence
+on compact sets gives
+\[
+  A_r(z):=\sum_{n\in\Z} n\,e(nr/h)q^{n^2},\qquad
+  A_r(\gamma z)=jD\,e(-dkr^2/h)\,A_{dr}(z),
+\]
+where $q=e^{2\pi iz}$. We will use the phase again in the proof of
+Theorem~\ref{thm:theta_level}.
+
+\emph{Sufficiency.} For $\gamma\in\Gamma_0(4h^2)$ we have $h\mid k$.
+All phases are one. Fourier inversion gives
+\[
+  \Theta_\chi(z)=\frac1h\sum_{r\bmod h}\widehat\chi(r)A_r(z),
+  \qquad
+  \widehat\chi(r)=\sum_{a\bmod h}\chi(a)e(-ar/h).
+\]
+Since $ad\equiv 1\bmod h$, multiplication by $d$ permutes the
+residues. Substituting $a=db$ in the Fourier sum gives
+$\widehat\chi(d^{-1}r)=\chi(d)\widehat\chi(r)$.
+Reindexing proves \eqref{eq:J_chi}, and the formula for $j^2$ gives
+\eqref{eq:shimura_theta}. No Fourier coefficient was divided out.
+
+\noindent\emph{Lean.} \cmlean{ThetaLaw} proves the phase formula
+(\texttt{thetaPoint\_smul\_phase}), Fourier inversion
+(\texttt{unaryTheta\_dft}) and the laws \texttt{unaryTheta\_smul}
+and \texttt{unaryTheta\_smul\_cube}. Apply the latter two to
+$\chi_h$ at modulus $h$. The same substitution applies to the
+formal results below for the slash, the defects and the period
+integral. Indeed \texttt{reducedChar\_odd} gives oddness, the level
+parameter becomes $4h^2$, and the equality of the two characters on
+all integers gives identical series and identical factors $J$.
+
+\paragraph{Exponential decay at every cusp.}
+The transformation law on $\Gamma$ controls the orbit of infinity.
+To treat every rational $x$, we use only periodicity of the
+coefficients. In fact, let $A\colon\Z\to\C$ have a positive integral
+period $F$ and put $\Theta_A(z)=\sum_{n\in\Z}nA(n)e(n^2z)$.
+For $z=x+s\in\HH$ write
+\[
+  w=-\frac1{2s},\qquad Y=\Im w=\frac{\Im s}{2|s|^2}.
+\]
+We claim that, for some $p>0$ depending on $x$ and $F$,
+\[
+  |\Theta_A(x+s)|=O\bigl(|s|^{-3/2}e^{-pY}\bigr)
+  \qquad (Y\longrightarrow\infty).
+\]
+The estimate is uniform in $\Re w$.
+
+\emph{Proof.} For $x=a/b$ with $b>0$, the twist $A(n)e(n^2x)$
+has period $bF$, since $((n+bF)^2-n^2)x=2naF+abF^2$.
+Thus Fourier inversion writes $\Theta_A(x+s)$
+as a finite linear combination of
+\[
+  S_u(s)=\sum_{n\in\Z}n\,e(n^2s+nu)
+        =\frac{1}{2\pi i}\,\partial_v B(u,2s),
+  \qquad u=\frac{r}{bF},\quad 0\leq r<bF.
+\]
+In Jacobi inversion above, $-1/w=2s$. Differentiate in $v$ at $u$
+and divide by $2\pi i$. The derivative of the exponential contributes
+$wu$ and the derivative of $B(wv,w)$ contributes $wn$ in the
+$n$th term. Completing the square gives
+\[
+  S_u(s)=(-iw)^{1/2}w\sum_{n\in\Z}(n+u)\,
+             e\bigl((n+u)^2w/2\bigr).
+\]
+The differentiated series converge normally on compact subsets.
+The factor $n+u$ kills the term with $n+u=0$ whenever it occurs.
+For all other terms $|n+u|\geq 1/(bF)$. For $Y\geq1$, separating
+one unit of height gives
+\[
+  \sum_{n\in\Z}|n+u|\,e^{-\pi(n+u)^2Y}
+   \leq e^{-\pi(Y-1)/(bF)^2}
+        \sum_{n\in\Z}|n+u|\,e^{-\pi(n+u)^2}.
+\]
+The last sum is finite. As $|w|=1/(2|s|)$, summing over the modes
+proves the claim, even with $p=\pi/(bF)^2$.
+
+\emph{Approach in a sector.} If $|\Re s|\leq M\Im s$ with $M\geq0$,
+then $|s|\leq (1+M)\Im s$. Consequently $Y\geq 1/(2(1+M)|s|)$ and
+\[
+  \Theta_A(x+s)=O\bigl(|s|^{-3/2}\exp(-\delta/|s|)\bigr)
+     \longrightarrow 0,\qquad \delta=\frac{p}{2(1+M)}.
+\]
+
+\emph{Change of coordinates.} Now take $A=\chi$ and any
+$g=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)
+\in\mathrm{SL}_2(\Z)$. For $c\ne0$ set $x=a/c$ and $s=g\tau-x$.
+The determinant identity gives
+\[
+  s=-\frac1{c(c\tau+d)},\qquad
+  w=\frac{c(c\tau+d)}2,\qquad Y=\frac{c^2}2\Im\tau .
+\]
+Thus, for some $\eta>0$,
+\[
+  \frac{|\Theta_\chi(g\tau)|}{|c\tau+d|^{3/2}}
+    =O\bigl(\exp(-\eta\Im\tau)\bigr)
+    \qquad(\Im\tau\longrightarrow\infty),
+\]
+uniformly in $\Re\tau$. Indeed the power of $|c\tau+d|$ cancels
+and we can take $\eta=pc^2/2$. For $c=0$ we have $|d|=1$ and
+$\Im(g\tau)=\Im\tau$. The defining series gives the same estimate
+with $\eta=2\pi$, by factoring out its first exponential for
+$\Im\tau\geq1$. This proves cuspidality at every cusp without
+requiring $g$ to lie in $\Gamma$.
+
+\noindent\emph{Lean.} In \cmlean{RationalCusp},
+\texttt{hasSum\_shiftedTheta} expands the shifted series. The proof
+uses Mathlib's Jacobi derivative identity and its bound for the
+absolute Gaussian sum, taking the minimum of finitely many positive
+rates. Lean proves that a positive rate exists. The explicit choices
+above follow from the tail estimate in the text.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Inverted height, periodic $A$ & \texttt{unaryTheta\_height\_decay}\\
+Sector estimate, periodic $A$ & \texttt{unaryTheta\_rational\_decay}\\
+Sector estimate for $\chi$ & \texttt{dirichletTheta\_rational\_decay}\\
+Limit at each rational $x$ & \texttt{unaryTheta\_rational\_cusp}\\
+All $g\in\mathrm{SL}_2(\Z)$ & \texttt{unaryTheta\_slash\_decay}
+\end{tabular}
+\end{center}
+
+\paragraph{The automorphy factor.}
+The function $J_\chi$ in \eqref{eq:J_chi} has the following properties.
 \begin{enumerate}[label=(\alph*),itemsep=2pt]
-\item \emph{Cocycle.} Since $J_\chi(\gamma, z) = \Theta_\chi(\gamma z)
-      / \bigl((cz+d)\,\Theta_\chi(z)\bigr)$, and both
-      $\Theta_\chi(\gamma z)/\Theta_\chi(z)$ and $cz + d$ are
-      cocycles,
-      \(
-        J_\chi(\gamma_1\gamma_2, z)
-        = J_\chi(\gamma_1, \gamma_2 z)\, J_\chi(\gamma_2, z).
-      \)
-\item \emph{Weight $1/2$.} By \eqref{eq:shimura_theta},
+\item \emph{Cocycle.} For $\gamma_i\in\Gamma$ the lower right entry of
+      $\gamma_1\gamma_2$ is $c_1 b_2+d_1d_2\equiv d_1d_2\bmod h$, since $h\mid c_1$.
+      Multiplicativity of $\chi$ and cancellation of the nonzero
+      theta factors give
+      \[
+        J_\chi(\gamma_1\gamma_2,z)
+        =J_\chi(\gamma_1,\gamma_2 z)\,J_\chi(\gamma_2,z).
+      \]
+      This proof also applies at zeros of $\Theta_\chi$.
+\item \emph{Weight $1/2$.} Since $ad\equiv1\bmod h$, $d$ is a unit
+      modulo $h$ and $|\chi(d)|=|\chi_h(d)|=1$.
+      By \eqref{eq:shimura_theta},
       $J_\chi(\gamma, z)^2 = \chi(d)^2 \bigl(\tfrac{-1}{d}\bigr)(cz+d)$.
       The quotient $J_\chi(\gamma, z)/(cz+d)^{1/2}$, with the principal
       branch, is therefore continuous on $\HH$ with constant square,
@@ -2116,7 +2381,8 @@ following properties.
       functions are therefore made for subgroups that do not contain
       $-I$, for instance
       $\Gamma_1(N) = \{\gamma \in \Gamma : a \equiv d \equiv 1 \bmod N\}$,
-      on which $J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$.
+      on which $d\equiv 1\bmod h$ gives $\chi(d)=1$ and hence
+      $J_\chi(\gamma, \tau) = \theta(\gamma\tau)/\theta(\tau)$.
       Defect formulas are stated on all of $\Gamma$; the two matrices
       $\pm\gamma$ have opposite slashes.
 \end{enumerate}
@@ -2381,7 +2647,7 @@ a subgroup contains matrices with $c \neq 0$.
 \end{remark*}
 
 We now let $\tau$ go straight down to a rational point $x$. For the
-character modulo $3$ and $x = 0$ the series becomes
+odd character modulo $3$ and $x = 0$ the series becomes
 $1 - 1 + 0 + 1 - 1 + 0 + \cdots$, which does not converge. Its partial
 sums are $1, 0, 0, 1, 0, 0, \ldots$, and their mean is $1/3$. The function
 $q - q^4 + q^{16} - q^{25} + \cdots$ is $0.3602$ at $q = e^{-0.1}$ and
@@ -2396,7 +2662,8 @@ functions on $\R$ away from finitely many points.
 \begin{enumerate}[label=(\arabic*),itemsep=3pt]
 \item \emph{Radial limit.} Let $x \in \Q$, put
       $A(n) := \chi(n)\, e^{2\pi i n^2 x}$, and let $L \geq 1$ be a
-      period of $A$ (for $x = a/b$ one may take $L = bf$). Then
+      period of $A$ (for $x=a/b$, $b>0$, one may take
+      $L=\operatorname{lcm}(b,h)$). Then
       $P_\chi(\tau)$ has a limit as $\tau \to x$ inside any sector
       $|\Re\tau - x| \leq M\, \Im\tau$, and
       \begin{equation}
@@ -2492,8 +2759,10 @@ $\Re s = 2\pi\,\Im\tau$, and the sector $|\Re\tau - x| \leq M\,\Im\tau$
 is contained in $|s| \leq (1+M)\Re s$. The sum of $A$ over a period
 vanishes because $A(-n) = -A(n)$, so that
 $\sum_{r=1}^{L} A(r) = \sum_{r=1}^{L} A(-r) = -\sum_{r=1}^{L} A(r)$.
-If $x = a/b$ then $A(n + bf) = A(n)$, since
-$(n+bf)^2 a/b - n^2 a/b = 2nfa + bf^2a \in \Z$.
+For $x=a/b$ and $L=\operatorname{lcm}(b,h)$, we have
+$\chi(n+L)=\chi(n)$ since $h\mid L$, and
+$((n+L)^2-n^2)a/b=(2n+L)a(L/b)\in\Z$ since $b\mid L$.
+This gives a period of $A$, which may have a smaller one.
 
 (2) The limit defining $j_\chi$ exists because
 $J_\chi(\gamma, x+it) = \nu_\chi(\gamma)(cx + d + ict)^{1/2}$. For
@@ -2528,6 +2797,10 @@ where the left side is defined. The analyticity of $I_\gamma$ was
 noted after \eqref{eq:I_gamma}. For $c = 0$ the radial defect is zero.
 \end{proof}
 
+\noindent\emph{Lean.} In \cmlean{RadialLimit},
+\texttt{halfLattice\_radial} allows any positive period $L$ of $A$.
+This includes the choice $\operatorname{lcm}(b,h)$ above.
+
 \begin{remark}[The chain for this face]
 \label{lem:completion_chain}
 The three lemmas take us from the half-lattice projector to an Eichler
@@ -2542,6 +2815,295 @@ integral, to its period defect, and to a quantum-modular cocycle:
                            &&\text{(Lemma~\ref{lem:radial_regularization}).}
 \end{align*}
 \end{remark}
+
+For instance, at $x=0$ the characters of Example~\ref{ex:rank_one_five}
+give $P_{\chi_3}^{\rad}(0)=(2-1)/3=1/3$ and
+$P_{\chi_6}^{\rad}(0)=(5-1)/6=2/3$ by \eqref{eq:radial_value}.
+Using the conductor in place of the period for $\chi_6$ would miss
+this difference.
+
+\paragraph{The smallest coefficient module.}
+We now restrict the slash to $G=\Gamma_1(N)$, where $N=N_\chi$.
+Put $P=P_\chi$ and
+\[
+  V=\Span_\C\{P|\gamma:\gamma\in G\},\qquad
+  \fM=\Span_\C\{D_\gamma(P):\gamma\in G\}.
+\]
+Both spans consist of finite sums. By Definition~\ref{def:Mfg},
+$\fM$ is the smallest coefficient module for $P$. To decide whether it
+contains $P$, we need to know which translates are equal.
+
+\begin{proposition}{Augmentation on $\Gamma_1(N)$}{half_augmentation}
+Let $X=G\cdot\infty$ in $\Q\cup\{\infty\}$, before taking any quotient
+by $G$. For $x=\gamma^{-1}\infty$ set $e_x=P|\gamma$. These functions
+form a basis of $V$. With the trivial action on $\C$, the sequence of
+right $G$-modules
+\[
+  0\longrightarrow \fM\longrightarrow V
+    \xrightarrow{\ \epsilon\ }\C\longrightarrow 0,
+  \qquad \epsilon\Bigl(\sum_x a_x e_x\Bigr)=\sum_x a_x.
+\]
+is exact and does not split. In particular
+\[
+  P\notin\fM,\qquad \mathrm{Def}_{\fM}(P)\ne 0
+       \quad\text{in } H^1(G,\fM).
+\]
+\end{proposition}
+
+\begin{proof}
+If $\gamma^{-1}\infty=(\gamma')^{-1}\infty$, then
+$\gamma'\gamma^{-1}$ fixes $\infty$. Its diagonal entries are both
+$1$ or both $-1$. They are $1$ modulo $N$, and $N>2$, so the matrix
+is an integral translation. It fixes $P$ by Lemma~\ref{lem:eichler_defect}.
+Thus $e_x$ is well defined. The independence argument in
+Remark~\ref{rem:rep_lift_halflattice} uses only the period formula and
+shows that distinct $x$ give linearly independent functions. This
+identifies $V$ with the space $\C^{(X)}$ of finitely supported families.
+
+Since $e_x|h=e_{h^{-1}x}$, the action permutes the basis and preserves
+$\epsilon$. We have $\epsilon(P)=1$ and
+$D_\gamma(P)=e_{\gamma^{-1}\infty}-e_\infty$. Conversely, if
+$\sum_x a_x=0$, then $\sum_x a_x e_x=\sum_x a_x(e_x-e_\infty)$.
+This proves exactness and gives $P\notin\fM$.
+
+The orbit is infinite. The matrices
+$\bigl(\begin{smallmatrix}1&0\\ jN&1\end{smallmatrix}\bigr)$,
+$j\geq 1$, give the points $-1/(jN)$. Transitivity forces the
+coefficients of a fixed vector to be constant, and finite support
+forces that constant to be zero. Thus $V^G=0$. A section would send
+$1$ to a fixed vector of augmentation one. A completion $P+A$ with
+$A\in\fM$ would be such a vector too. Both are impossible, and
+Theorem~\ref{thm:obstruction_class} gives the assertion about $H^1$.
+\end{proof}
+
+\noindent\emph{Lean.}
+In \cmlean{Augmentation}, \texttt{gammaOneCoordinates} uses the distinct
+translates as indices. The general result \texttt{augmentation\_nonsplit}
+applies by \texttt{gammaOne\_independent} and \texttt{gammaOne\_infinite}.
+The two conclusions for $P$ are \texttt{halfProj\_notMem\_gammaOne\_defects}
+and \texttt{halfProj\_gammaOne\_obstruction}.
+
+\paragraph{What changes on taking the closure.}
+Give $\mathcal O(\HH)$ the topology of uniform convergence on compact
+sets. In this topology the kernel of augmentation is dense even in
+$\mathcal O(\HH)$. In fact we need only one sequence of defects.
+
+\begin{proposition}{Density of every tail}{half_density}
+Put
+\[
+  g=\begin{pmatrix}1&0\\-N&1\end{pmatrix},\qquad
+  T=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+  \fM_m=\Span_\C\{D_{gT^{-n}}(P):n\geq m\}.
+\]
+For each integer $m\geq 0$, the closure of $\fM_m$ is $\mathcal O(\HH)$.
+\end{proposition}
+
+\begin{proof}
+Write $r=1/N$, $F(t)=\Theta_\chi(r+it)$ and
+$\mu_j=\int_0^\infty t^j F(t)\,dt$. At infinity $F(t)=O(e^{-2\pi t})$.
+At zero, \eqref{eq:J_chi} with $\gamma=g$ gives
+$F(t)=O(t^{-3/2}e^{-2\pi/(N^2t)})$, since $\Im(g(r+it))=1/(N^2t)$.
+All the moments converge absolutely.
+
+\emph{Extracting polynomials.}
+Fix a compact set $K\subset\HH$. For all sufficiently large $n$,
+$\Re(\tau-n)<r$ throughout $K$. As $P|T^{-n}=P$ and the slash by
+$T^{-n}$ is translation, $D_{gT^{-n}}(P)(\tau)=D_g(P)(\tau-n)$.
+Here $\Re(1-N(\tau-n))>0$, so \eqref{eq:eichler_defect_pos} gives
+\[
+  B_n(\tau):=\frac{D_{gT^{-n}}(P)(\tau)}{-iC}
+       =\int_0^\infty F(t)(n+r-\tau+it)^{-1/2}\,dt .
+\]
+The argument of the power is in the right half-plane. For every fixed
+integer $J\geq 0$ we have, uniformly on $K$,
+\begin{align*}
+  \sqrt n\, B_n(\tau)&=\sum_{j=0}^J n^{-j}p_j(\tau)+O_K(n^{-J-1}),\\
+  p_j(\tau)&=\binom{-1/2}{j}\int_0^\infty F(t)(r-\tau+it)^j\,dt .
+\end{align*}
+Indeed, put $w=(r-\tau+it)/n$. For $0\leq s\leq 1$ the segment
+$1+sw$ has real part at least $1/2$ once $n$ is large. The derivative
+of order $J+1$ of $z^{-1/2}$ is bounded there. Taylor's formula along
+the segment bounds the remainder by a constant times $|w|^{J+1}$.
+Integration gives the stated error since $(1+t)^{J+1}|F(t)|$ is
+integrable. This estimate also covers $t>n$.
+
+Let $W$ be the closure of $\fM_m$. First $p_0\in W$ by taking the limit
+of $\sqrt n\,B_n$. If $p_0,\ldots,p_{j-1}\in W$, then
+\[
+  n^j\Bigl(\sqrt n\, B_n-\sum_{\ell<j}n^{-\ell}p_\ell\Bigr)
+       \longrightarrow p_j
+\]
+on every compact set. The functions on the left belong to $W$ for
+$n\geq\max(1,m)$, so $p_j\in W$.
+
+\emph{Getting every degree.}
+We need no assumption on the zeroth moment. The first moment is nonzero, since
+\[
+  \mu_1=\frac{2}{(2\pi)^2}
+       \sum_{a\geq 1}\frac{\chi(a)e^{2\pi i a^2 r}}{a^3}.
+\]
+Indeed $\int_0^\infty t e^{-2\pi a^2t}\,dt=(2\pi a^2)^{-2}$, and
+the sum of the integrals of the absolute values converges. In the
+series displayed above the first term has modulus one since $\chi(1)=1$.
+As $|\chi(a)|\leq 1$, the other terms have total modulus at most $\sum_{a\geq 2}a^{-3}\leq
+\int_1^\infty x^{-3}\,dx=1/2$.
+Let $d$ be the first index with $\mu_d\ne 0$, so $d=0$ or $1$.
+Expanding in powers of $it$ shows that $p_{d+j}$ has degree $j$,
+with leading coefficient
+\[
+  \binom{-1/2}{d+j}\binom{d+j}{d}i^d(-1)^j\mu_d\ne 0 .
+\]
+By induction on the degree, $W$ contains every polynomial.
+
+Finally, every nonempty compact $K\subset\HH$ lies in a disk
+$|\tau-iR|<R$ for some $R>0$. Take $R$ larger than the maximum of
+$|\tau|^2/(2\Im\tau)$ on $K$. This disk lies in $\HH$, so the Taylor
+polynomials at $iR$ of any function in $\mathcal O(\HH)$ converge to
+it uniformly on $K$. This proves the assertion.
+\end{proof}
+
+\noindent\emph{Lean.}
+See \texttt{halfProj\_tail\_density} and \texttt{halfProj\_defect\_density}
+in \cmlean{DefectDensity}. The proof extracts the coefficients by
+successive divided differences and dominated convergence
+(\cmlean{BinomialTail}, \cmlean{RayExpansion}).
+The nonvanishing step is \texttt{theta\_first\_moment} in
+\cmlean{ProfileMoment}.
+
+\Needspace{5\baselineskip}
+\begin{corollary}[Finite interior measurements]
+\label{cor:half_jets}
+Given $H\in\mathcal O(\HH)$ and a finite list of pairs
+$(z_j,k_j)\in\HH\times\Z_{\geq 0}$, for every $m\geq 0$ there is a
+single $A\in\fM_m$ with $A^{(k_j)}(z_j)=H^{(k_j)}(z_j)$ for all $j$.
+\end{corollary}
+
+\begin{proof}
+The map $H\mapsto(H^{(k_j)}(z_j))_j$ is linear and continuous by
+Cauchy's formula on small circles about the $z_j$. Its image on
+$\fM_m$ is a linear subspace of a finite-dimensional space and hence
+closed. Proposition~\ref{prop:half_density} makes it dense in the image
+on $\mathcal O(\HH)$, so the two images agree.
+\end{proof}
+
+\noindent\emph{Lean.} This is \texttt{halfProj\_match\_jets}
+in \cmlean{FiniteJets}.
+
+For example, take finitely many tests $(\gamma,z)\in G\times\HH$
+of invariance. Since $J_\chi(\gamma,z)=\theta(\gamma z)/\theta(z)$ on
+$G$, we have $\theta|\gamma=\theta$. Apply the corollary to
+$H=\theta-P$ at all the points $z$ and $\gamma z$, with order zero.
+Then $P+A$ passes every test, although Proposition~\ref{prop:half_augmentation}
+rules out invariance everywhere. The choice of $A$ depends on the tests.
+
+\paragraph{Why the level cannot be lowered.}
+We return to the phase in the transformation of $A_r$.
+Write $j(\gamma,z)=\theta(\gamma z)/\theta(z)$ and $D=cz+d$ as above.
+We use the convention for half-integral weight in which levels are
+positive multiples of four. We allow the character in the transformation
+law to vary with the proposed level.
+
+\begin{theorem}{Exact level of the unary theta series}{theta_level}
+For any odd character $\chi$ modulo $f>0$, the weight-$3/2$ cusp form
+$\Theta_\chi$ has least level
+\[
+  N_\chi=4\operatorname{lcm}
+     \bigl(\operatorname{cond}\chi,\operatorname{rad} f\bigr)^2 .
+\]
+More precisely, for $M>0$ with $4\mid M$, there is a Dirichlet
+character $\psi$ modulo $M$ such that
+\[
+  \Theta_\chi(\gamma z)=\psi(d)\,j(\gamma,z)^3\,\Theta_\chi(z)
+  \qquad(\gamma\in\Gamma_0(M),\ z\in\HH)
+\]
+if and only if $N_\chi\mid M$. The same criterion holds with $j^3$
+replaced by $jD$, allowing a different character. For necessity
+it suffices to have the law with trivial character on $\Gamma_1(M)$.
+\end{theorem}
+
+\begin{proof}
+Let $h=h_\chi$, the least period proved above. If $4h^2\mid M$,
+then $\Gamma_0(M)\subseteq\Gamma_0(4h^2)$. Equations
+\eqref{eq:shimura_theta} and \eqref{eq:J_chi} give the two laws.
+On the units modulo $M$ take $\psi(d)=\chi_h(d)\chi_4(d)$ for
+$j^3$ and $\psi(d)=\chi_h(d)$ for $jD$, where
+$\chi_4(d)=\bigl(\frac{-1}{d}\bigr)$ for odd $d$.
+These prescriptions define characters modulo $M$ since $h$ and $4$
+divide $M$. The lower right entry $d$ is always a unit modulo $M$.
+Holomorphy on $\HH$ follows from normal convergence, and the cusp
+estimate above applies at every rational point, independently of $M$.
+
+Conversely, on $\Gamma_1(M)$ the character takes the value one and
+$d\equiv1\bmod 4$, so $j^2=D$. We therefore need only the law
+$\Theta_\chi(\gamma z)=jD\,\Theta_\chi(z)$ on this subgroup.
+Write $U_t=\bigl(\begin{smallmatrix}1&0\\ t&1\end{smallmatrix}\bigr)$.
+We claim that for every positive integer $k$,
+\[
+  M\mid 4hk\quad\Longrightarrow\quad h\mid k .
+\]
+
+\emph{Detection of the phase.}
+If $M\mid 4hk$, take $\gamma=U_{4hk}\in\Gamma_1(M)$.
+The formula for $A_r$ with $d=1$ gives
+\[
+  \frac{\Theta_\chi(\gamma z)}{jD}
+     =\frac1h\sum_{r\bmod h}\widehat\chi(r)\,e(-kr^2/h)\,A_r(z)
+     =\Theta_B(z),
+\]
+where $B(n)=h^{-1}\sum_{r\bmod h}\widehat\chi(r)e(-kr^2/h)e(nr/h)$
+and $\Theta_B(z)=\sum_{n\in\Z}nB(n)q^{n^2}$. The denominator is
+nonzero on $\HH$. Replacing $a$ by $-a$ in the Fourier sum shows
+that $\widehat\chi$ is odd. The phase is even, so $B$ is odd too.
+The assumed law gives $\Theta_B=\Theta_\chi$. For $n>0$ the
+coefficients of $q^{n^2}$ on the two sides are $2nB(n)$ and
+$2n\chi(n)$, respectively. Uniqueness of convergent power series
+now gives $B=\chi$ on the positive integers and hence on every
+residue class. Taking finite Fourier transforms gives
+\[
+  \widehat\chi(r)\ne0\quad\Longrightarrow\quad
+  e(-kr^2/h)=1\quad\Longrightarrow\quad h\mid kr^2 .
+\]
+
+\emph{Use of the least period.}
+Put $g=\gcd(h,k)$. If $h\nmid k$, choose a prime $p\mid h/g$.
+Since $(h/g,k/g)=1$, we have $h/g\mid r^2$ and hence $p\mid r$
+whenever $\widehat\chi(r)\ne0$. Translating $n$ by $h/p$ in
+Fourier inversion multiplies each such summand by $e(r/p)=1$.
+Thus $h/p$ is a period of $\chi$, contradicting minimality of $h$.
+This proves the claim even if some Fourier coefficients vanish.
+
+\emph{Two tests.} Write $M=4m$. First use $k=m$, since $M\mid 4hm$.
+The claim gives $m=hk'$ for a positive integer $k'$. Now
+$4hk'=M$, so the claim applied to $k'$ gives $h\mid k'$. Thus
+$4h^2\mid M$, and we have already proved the law at $4h^2$.
+\end{proof}
+
+If $\chi$ is primitive then $h=f$, so the level is $4f^2$. In general,
+each prime dividing the conductor has the same exponent in $h$.
+Each other prime dividing $f$ occurs once in $h$.
+In particular the character induced from $\chi_3$ at modulus $12$
+has $h=6$ and level $144$, just as at modulus $6$.
+
+\noindent\emph{Lean.} The formal proof tests the transformation laws.
+The analytic hypotheses are verified by
+\texttt{differentiableOn\_unaryTheta} in \cmlean{ThetaFactor} and
+\texttt{unaryTheta\_slash\_decay} in \cmlean{RationalCusp}.
+In \cmlean{ThetaUniqueness}, \texttt{unaryTheta\_zero\_iff} isolates
+the first nonzero coefficient on the imaginary axis. The period
+argument on the Fourier support is
+\texttt{effectiveModulus\_dvd\_of\_support} in \cmlean{CharacterModulus}.
+The remaining steps are in \cmlean{MinimalThetaLevel}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+Phase on the Fourier support & \texttt{theta\_phase\_obstruction}\\
+Lower bound on $\Gamma_1(M)$ & \texttt{thetaLevel\_dvd\_of\_gammaOne}\\
+Criterion for $j^3$ & \texttt{hasThetaCubeLevel\_iff}\\
+Criterion for $jD$ & \texttt{hasThetaLevel\_iff}\\
+Least level & \texttt{minimal\_theta\_level}\\
+Primitive case & \texttt{thetaLevel\_of\_primitive}
+\end{tabular}
+\end{center}
 
 \subsection{Lambert / Bessel--Voronoi face}
 \label{sec:lambert_face}
@@ -2715,7 +3277,7 @@ In the other direction, for odd $\chi$ the terms $n$ and $-n$ of
 $\sum_{n \in \Z} \sgn(n) \chi(n) q^{n^2}$ are equal, so
 $P_\chi(\tau) = \tfrac12 \sum_{n \in \Z} \sgn(n)\, \chi(n)\, q^{n^2}$.
 So the half-lattice projector of Section~\ref{sec:halflattice_face} is a
-finite combination of sign sums over residue classes.
+finite combination of sign sums over residue classes modulo $h_\chi$.
 
 That $F_{j,N}$ is an Eichler integral is the computation of
 Lemma~\ref{lem:halflattice_eichler} once more. Put
@@ -3331,17 +3893,17 @@ completed object.
 \label{sec:memory}
 %% =====================================================================
 
-This section is a separate result, on the temporal-recency / memory
-setting. A past event gets a \emph{recency} $y > 0$. The present is
+In the memory setting a past event gets a \emph{recency} $y > 0$. The present is
 $y = 1$, and the recency decays exponentially with the age of the event,
 so old events lie near $y = 0$. If it halves every $30$ days, events of
 age $0$, $30$ and $60$ days have $y = 1$, $1/2$ and $1/4$. The recency
 axis is hyperbolic: equal steps in time give equal ratios of~$y$.
 
-The statements concern one Sturm--Liouville operator on the half-line
-$y > 0$ and one integral kernel. They are proved directly, and none of
-them uses, or is derived from, Parts I to XIV. The relation to the
-completion programme is one of analogy only.
+We study one Sturm--Liouville operator on the half-line $y>0$ and
+one integral kernel. Their spectral analysis is independent of
+Parts~I to~XIV. In Section~\ref{subsec:period_recency} we apply the
+normalized kernel to the theta series of Section~\ref{sec:halflattice_face}
+and recover a derivative of its period.
 
 \subsection{Setup: recency operator and Petersson measure}
 
@@ -3445,8 +4007,8 @@ $2 - k + (k-3)/2 = (1-k)/2 = -(k-1)/2$:
 \]
 Therefore
 \[
-  (U L_k f)(t) \;=\; e^{(k-1)t/2} L_k f(e^t)
-              \;=\; e^{(k-1)t/2} \cdot \bigl(-e^{-(k-1)t/2}\bigr)
+  (U L_k f)(t) = e^{(k-1)t/2} L_k f(e^t)
+              = e^{(k-1)t/2} \cdot \bigl(-e^{-(k-1)t/2}\bigr)
                     \bigl[g''(t) - \tfrac{(k-1)^2}{4} g(t)\bigr]
               \;=\; -g''(t) + \tfrac{(k-1)^2}{4} g(t),
 \]
@@ -3765,7 +4327,7 @@ about the eigenmodes $\psi_n$ of the truncated operator, and the
 eigenfunctions of $L_k$ form a different basis.
 \end{remark}
 
-\subsection{Variance floor for $k < 2$}
+\subsection{Variance floor for \texorpdfstring{$k < 2$}{k < 2}}
 
 Average many independent noisy measurements with equal weights, and the
 error goes to zero. If the weights decay geometrically with age, the
@@ -4247,6 +4809,79 @@ trace settings of Sections~\ref{sec:Pi_Gamma}--\ref{sec:Sigma}, which
 are not real ordered intervals with scalar positive kernels. There
 only the formal statements of Section~\ref{sec:cocycle} are available.
 \end{remark}
+
+\subsection{The period below a cusp}
+\label{subsec:period_recency}
+
+We return to the integral $I_\gamma$ of \eqref{eq:I_gamma}.
+Its path goes straight up from the cusp. If the argument of the
+period moves straight down from the same cusp, the distance between
+the two points is the sum of their distances from the cusp. This is
+where the sum $y+t$ in Definition~\ref{def:eichler_kernels} occurs.
+
+\begin{proposition}{The normalized kernel at weight $3/2$}{period_recency}
+Use the notation of Section~\ref{sec:halflattice_face}. For
+$\gamma\in\Gamma_0(N_\chi)$ with $c\ne 0$, put $r=-d/c$ and
+\[
+  F_r(t)=\Theta_\chi(r+it),\qquad E_r(y)=C\,I_\gamma(r-iy)
+  \qquad (t,y>0).
+\]
+Then $F_r\in L^2((0,\infty),t^{-1/2}\,dt)$ and
+\[
+    -2\sqrt{2y}\,E_r'(y)=(\widetilde T_{3/2}F_r)(y)
+    \qquad (y>0),
+\]
+where the right side is given by the kernel integral.
+\end{proposition}
+
+\begin{proof}
+As $t\to\infty$ the defining series gives $F_r(t)=O(e^{-2\pi t})$.
+At zero, $\Im(\gamma(r+it))=1/(c^2t)$ and \eqref{eq:J_chi} give
+$F_r(t)=O(t^{-3/2}e^{-2\pi/(c^2t)})$. These bounds give the stated
+square integrability and also $\int_0^\infty |F_r(t)|\,dt<\infty$.
+
+The point $r-iy$ is in the slit domain of $I_\gamma$. Only the period
+is evaluated there. Along its path $z=r+it$ we have
+$z-(r-iy)=i(t+y)$ with argument $\pi/2$. Thus the branch contributes
+$e^{-i\pi/4}$, and $C\,i\,e^{-i\pi/4}=1/\sqrt{2}$. It follows that
+\[
+  E_r(y)=\frac{1}{\sqrt{2}}\int_0^\infty
+                  \frac{F_r(t)}{\sqrt{y+t}}\,dt .
+\]
+For $y\geq a>0$ the absolute value of the derivative of the integrand
+is bounded by $|F_r(t)|/(2a^{3/2})$. We may differentiate under the
+integral sign, obtaining
+\begin{align*}
+  -2\sqrt{2y}\,E_r'(y)
+    &=\sqrt y\int_0^\infty\frac{F_r(t)}{(y+t)^{3/2}}\,dt\\
+    &=\int_0^\infty\frac{\sqrt{yt}}{(y+t)^{3/2}}F_r(t)\,t^{-1/2}\,dt .
+\end{align*}
+At $k=3/2$ the last measure is precisely $d\mu_P(t)$.
+\end{proof}
+
+\noindent\emph{Lean.}
+The definitions and differentiation under the integral are in
+\cmlean{PeriodProfile}. In \cmlean{PeriodRecency},
+\texttt{belowPeriod\_deriv} proves the pointwise formula and
+\texttt{normOp\_profile} identifies the resulting function almost
+everywhere with the value of the bounded operator on $L^2$.
+
+By Theorem~\ref{thm:plancherel_normalized}, in the logarithmic
+coordinate the Fourier transforms satisfy
+\[
+  \widehat{U(y\mapsto-2\sqrt{2y}\,E_r'(y))}\,(\xi)
+    =\frac{|\Gamma(3/4+i\xi)|^2}{\Gamma(3/2)}\,
+         \widehat{UF_r}(\xi)
+  \quad\text{for almost every }\xi .
+\]
+The gamma function has no zeros, and Stirling's formula gives decay
+of the multiplier to zero as $|\xi|\to\infty$.
+Thus the differentiated data determine $F_r$ uniquely, but the inverse
+on the range in $L^2$ is unbounded. Indeed, unit vectors supported in
+successive frequency bands $[j,j+1]$ are sent to vectors whose norms
+tend to zero. This conclusion concerns the full half-line. The
+identity for these theta profiles gives no modular action on general
+event histories.
 
 %% =====================================================================
 \section{Part XVI: The cube and the sphere}
@@ -5054,7 +5689,7 @@ decomposition belong to \(QH^1\) before they belong to strict cohomology. The
 $NAK$ decomposition is the Iwasawa decomposition of $\mathrm{SL}_2(\R)$ into
 shears $N$, dilations $A$ and rotations $K$.
 
-\subsection{The boundary side of $NAK$: magnetic and Dirac operators}
+\subsection{The boundary side of \texorpdfstring{$NAK$}{NAK}: magnetic and Dirac operators}
 \label{subsec:magnetic_dirac_kp}
 Let $G=\mathrm{SL}_2(\R)=NAK$ as in Section~\ref{subsec:quasi_cohomology_layer}, and let
 $M=\{\pm1\}$ and $P=MAN$. The circle $K/M=G/P$ is the boundary of the upper
@@ -5175,7 +5810,7 @@ construct no broken-lattice datum for this example.
 
 This part lists targets that remain open in the framework.
 
-\subsection{The deformation problem $\mathcal{R}_\varepsilon$}
+\subsection{The deformation problem \texorpdfstring{$\mathcal{R}_\varepsilon$}{Rε}}
 
 \begin{problem}[Bessel--Mordell deformation]
 \label{conj:deformation}
@@ -5250,7 +5885,7 @@ $\rho$, for the defects of Section~\ref{sec:five_faces}.
 \begin{remark}[The half-lattice face, and the literature]
 \label{rem:rep_lift_halflattice}
 For the half-lattice face the answer is that no finite $n$ works. The
-functions $P_\chi|\gamma$, $\gamma \in \Gamma$, of
+functions $P_\chi|\gamma$, $\gamma \in \Gamma=\Gamma_0(N_\chi)$, of
 Section~\ref{sec:halflattice_face} span a space of infinite dimension.
 The proof gives more: if the cusps $\gamma_j^{-1}(i\infty)$ of some
 $\gamma_j \in \Gamma$ are pairwise different, then the functions
@@ -5458,7 +6093,8 @@ section as it was. The statements on the half-lattice face in
 Remark~\ref{rem:rep_lift_halflattice} and their proofs, and the proof of the
 remark after Lemma~\ref{lem:eichler_defect} that the defect is not zero, were
 also written by Claude, on 25 and 26~December. In the same days Claude proved in Lean the statements that
-the README file in \texttt{lean/CompletionMachine}, in the repository \href{https://github.com/johnzfitch/lean-proofs}{\texttt{lean-proofs}}, lists as proved, and at my request it rewrote the text of the
+the \href{https://github.com/johnzfitch/lean-proofs/blob/6f5f0be6b9874407e8432dd574f9b417e0699519/lean/CompletionMachine/README.md}{earlier README}
+in \texttt{lean/CompletionMachine} lists as proved, and at my request it rewrote the text of the
 paper to make it simpler to read. On 24~December sessions on Claude
 Opus~5.6, which were given the paper without the earlier findings, checked
 the statements and proofs of Sections 3, 4, 6 to~9, 11, 13, 16 and~17 again.
@@ -5476,6 +6112,29 @@ of the operators in Theorem~\ref{thm:liouville}. The first draft of the present 
 was written on 22~December by a session on Claude Fable~5.2, from exports
 of the conversation, the files and their commits, and the log of the
 revision.
+
+On 28~December 2026, in response to my question about further uses of
+the mathematics of the paper, ChatGPT proposed the augmentation
+argument, the density and interpolation results and the period identity.
+At my request Codex formalized these results in Lean and wrote the
+additions to Sections~\ref{sec:halflattice_face} and~\ref{sec:memory}.
+The links after the proofs point to
+\href{https://github.com/johnzfitch/lean-proofs/tree/cb3a4f2b34e1c88a69af0b4a0f73b30174f4e202/lean/CompletionMachine}{commit \texttt{cb3a4f2} of \texttt{lean-proofs}}
+(Lean and Mathlib 4.35.0). At my request Codex then checked where primitivity entered and revised
+the half-lattice results for every odd Dirichlet character of positive
+modulus. It wrote the argument for the transformation law following
+the finite Fourier proof in \cmlean{ThetaLaw}, and the proof of decay
+at rational cusps. I then asked for the least level in terms of the
+conductor and modulus. Codex derived the formula in
+Theorem~\ref{thm:theta_level}, proved the level criterion in Lean,
+wrote the proof here and revised the applications to use that level.
+On 29~December, at my request, Codex formalized decay at all rational
+cusps and rewrote that argument in Section~\ref{sec:halflattice_face}.
+It proved the sector estimate for periodic coefficients and the uniform
+estimate in every integral cusp coordinate for odd characters.
+The example following
+Corollary~\ref{cor:half_jets} and the inference about inversion after
+Proposition~\ref{prop:period_recency} are consequences proved only in the text.
 
 Each numbered theorem, lemma, proposition and corollary of this paper is
 followed by its proof; the one exception is
