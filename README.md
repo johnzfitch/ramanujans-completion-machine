@@ -6,7 +6,7 @@ John Zachary Fitch (zack@internetuniverse.org) · ORCID [0009-0007-7953-1531](ht
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25740928.svg)](https://doi.org/10.5281/zenodo.25740928)
 
-**DOI:** [10.5281/zenodo.25740928](https://doi.org/10.5281/zenodo.25740928) (all versions; resolves to the latest). Release `v1.0.0` is archived as [10.5281/zenodo.25740929](https://doi.org/10.5281/zenodo.25740929).
+**DOI:** [10.5281/zenodo.25740928](https://doi.org/10.5281/zenodo.25740928) (all versions; resolves to the latest). Release `v1.1.0` is archived as [10.5281/zenodo.25775839](https://doi.org/10.5281/zenodo.25775839).
 
 The paper is [`ramanujans-completion-machine.pdf`](ramanujans-completion-machine.pdf), 93 pages. This repository also has the LaTeX source and the code.
 
